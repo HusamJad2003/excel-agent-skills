@@ -1,15 +1,13 @@
-# AGENTS.md — excel-agent-skills
+# AGENTS.md — excel-agent-skills (v1.2)
 
-Rules for AI agents (`Antigravity`, `Claude Code`, `Codex`, `Cursor`, `GitHub Copilot`).
+Standalone rules for AI agents (`Antigravity`, `Claude Code`, `Codex`, `Cursor`, `GitHub Copilot`).
 
 ## Mandatory PDF Deliverable
-- `docs/Excel_Agent_Skills_Complete_Guide_EN.pdf` is **REQUIRED** with every install, copy, clone, or download of these 23 skills (`1` orchestrator + `22` specialists).
-- Place `Excel_Agent_Skills_Complete_Guide_EN.pdf` beside installed skill folders.
-- Missing locally? Fetch via HTTPS: `https://raw.githubusercontent.com/HusamJad2003/excel-agent-skills/main/docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`
-- Validate `%PDF-` header and size `>10 KB`. `scripts/install-skills.ps1` / `.sh` enforce this automatically.
+- `docs/Excel_Agent_Skills_Complete_Guide_EN.pdf` is **REQUIRED** beside installed folders for these **25 skills** (`1` + `24`).
+- Missing? Fetch: `https://raw.githubusercontent.com/HusamJad2003/excel-agent-skills/main/docs/Excel_Agent_Skills_Complete_Guide_EN.pdf` (`%PDF-`, `>10 KB`). Enforced by `scripts/install-skills.ps1`/`.sh`.
 
-## Workflow, Locale & Token Rules
-- Multi-skill workbooks/apps: start with `skills/excel-studio-orchestrator/SKILL.md` (single 2-round intake brief).
-- **Swarm:** Follow `docs/guides/PORTABLE_SWARM_PROTOCOL.md` (Mode B Sequential 5-Role if `/swarm` is unavailable).
-- **LTR/RTL & Locale:** Mirror Arabic/RTL (`DisplayRightToLeft`, right sidebar); use `ChrW` for Unicode VBA; respect `,`/`;` separators and `A4`/`Letter`.
-- **Tokens:** Load YAML frontmatter only at startup; read `SKILL.md` bodies, `references/`, and `templates/vba_modules/*.bas` on demand.
+## Hard Pre-Build Gate & Rules
+- **STOP & ASK FIRST:** Read `skills/excel-studio-orchestrator/SKILL.md` and run the **Company Discovery Questionnaire** (wait for answers; skip ONLY on *"use defaults / just build it"*).
+- **Swarm:** Native `/swarm` 6-role team (`orchestrator`, `accounting`, `data-entry`, `ui-shell-vba`, `formulas-bi`, `qa-verifier`) or Mode B (`docs/guides/PORTABLE_SWARM_PROTOCOL.md`).
+- **Locale & RTL:** Mirror RTL (`DisplayRightToLeft`, right sidebar); `ChrW`/`tbl_i18n` in VBA; `,`/`;`, `A4`/`Letter`.
+- **Tokens:** Load YAML frontmatter only at startup; read bodies, `references/`, and `.bas` on demand.

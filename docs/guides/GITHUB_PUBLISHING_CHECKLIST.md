@@ -9,7 +9,7 @@ Use this checklist before and after publishing `main` to `https://github.com/Hus
 - **Repository Name:** `excel-agent-skills`
 - **Owner:** `HusamJad2003` (authenticated via `gh api user --jq '.login'`)
 - **Description (1-line GitHub SEO):**
-  > `23 Ultra-Lean Excel, Company Interface, VBA/Macro, Financial Modeling, Power Query, Accounting/ERP, MCP & Google Sheets AI Agent Skills (+ mandatory illustrated EN/AR PDF guides)`
+  > `25 Ultra-Lean Excel, Corporate Accounting/GL, Data Entry Ops, Company Interface, VBA/Macro, Financial Modeling, Power Query, ERP/Odoo/Zoho, MCP & Google Sheets AI Agent Skills (+ mandatory illustrated EN/AR PDF guides)`
 - **Topics / Tags:**
   `excel`, `agent-skills`, `skill-md`, `claude-code`, `antigravity`, `openai-codex`, `cursor`, `vba`, `macros`, `excel-dashboard`, `power-query`, `dax`, `office-scripts`, `google-sheets`, `apps-script`, `accounting`, `erp`, `odoo`, `zoho`, `rtl-arabic`, `openpyxl`
 - **Social Preview Image (`1280×640` recommended):**
@@ -20,8 +20,8 @@ Use this checklist before and after publishing `main` to `https://github.com/Hus
 ## 2. Pre-Push Local Verification Checklist
 
 - [ ] On branch `main` with clean working tree (`git status`).
-- [ ] All 23 `SKILL.md` files pass YAML frontmatter check (`name` matches folder, single-line `description`, no unescaped colons, startup `chars/4` `<= 45` tokens).
-- [ ] Active `SKILL.md` bodies stay within v7.1 budgets (`<= ~500` tokens specialists, `<= ~700` orchestrator).
+- [ ] All 25 `SKILL.md` files pass YAML frontmatter check (`name` matches folder, single-line `description`, no unescaped colons, startup `chars/4` `<= 45` tokens).
+- [ ] Active `SKILL.md` bodies stay within ultra-lean budgets (`<= ~500` tokens specialists, `<= ~700` orchestrator).
 - [ ] `AGENTS.md` stays `< 350` est. tokens (`chars/4`).
 - [ ] Zero broken internal Markdown links across `README.md`, `skills/`, and `docs/`.
 - [ ] Zero placeholder `TODO`/`TBD` markers in deliverables.
@@ -43,13 +43,13 @@ Use this checklist before and after publishing `main` to `https://github.com/Hus
 git init -b main
 git add .
 git status
-git commit -m "feat: release excel-agent-skills v1.0 (23 ultra-lean skills, VBA modules, showcase xlsx & EN/AR guides)"
-gh repo create excel-agent-skills --public --source=. --remote=origin --push --description "23 Ultra-Lean Excel, Company Interface, VBA/Macro, Financial Modeling, Power Query, Accounting/ERP, MCP & Google Sheets AI Agent Skills (+ mandatory illustrated EN/AR PDF guides)"
+git commit -m "feat: release excel-agent-skills v1.2 (25 ultra-lean skills, 10-dim company discovery gate, native /swarm & EN/AR guides)"
+gh repo create excel-agent-skills --public --source=. --remote=origin --push --description "25 Ultra-Lean Excel, Corporate Accounting/GL, Data Entry Ops, Company Interface, VBA/Macro, Financial Modeling, Power Query, ERP/Odoo/Zoho, MCP & Google Sheets AI Agent Skills (+ mandatory illustrated EN/AR PDF guides)"
 ```
 
 ### Optional: Tag Release (`v1.0.0`)
 ```powershell
-git tag -a v1.0.0 -m "v1.0.0: 23 ultra-lean Excel/Sheets/ERP/Macro/Modeling/MCP skills, 4 VBA modules, live Company Interface workbook & EN/AR PDF guides"
-git push origin v1.0.0
+git tag -a v1.2.0 -m "v1.2.0: 25 standalone Excel skills (+Corporate Accounting/GL, +Data Entry Ops), 10-dim Company Discovery Hard Gate, Native /swarm 6-role team & EN/AR PDFs"
+git push origin v1.2.0
 ```
 Attach `templates/Excel_Company_Interface_Showcase.xlsx`, `docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`, and `docs/Excel_Skills_Guide_AR.pdf` to the GitHub Release for one-click download.

@@ -1,11 +1,11 @@
 # Universal Multilingual, Interactive Intake & Craft Protocol
 
-Engineering specification governing all **21 AI Agent Skills** in **`excel-agent-skills`** (`1` Master Studio Orchestrator + `20` Granular `excel-*` Specialist Skills).
+Engineering specification governing all **25 AI Agent Skills** in **`excel-agent-skills` (`v1.2`)** (`1` Master Studio Orchestrator + `24` Granular `excel-*` Specialist Skills).
 
 This protocol guarantees three non-negotiable standards across every workbook, Company Interface app shell, VBA macro, UserForm, Office Script, Power Query M pipeline, statistical analysis, dashboard, ERP migration CSV, Google Sheet, and `openpyxl` build:
 
 1. **Universal Any-Language Execution** — Native operation in any human language, script, and Excel regional locale worldwide (LTR, RTL, CJK, Indic, BiDi).
-2. **Mandatory 2-Round Discovery Interview** — Crisp pre-build alignment capturing language, locale, UI style, macro mode, print region, and deliverables (with fast-track skip support).
+2. **Mandatory Company Discovery Hard Gate (STOP & Ask First)** — Ask the 10-dimension company interview and **WAIT** for user answers before calling specialists or creating files (skip ONLY if the user explicitly says *"use defaults"* / *"just build it"*).
 3. **Anti-AI-Slop Craft & Verification Contract** — Executive spreadsheet craft standards eliminating broken formulas, `###` overflow, mojibake, raw default charts, and unsafe macros.
 
 ---
@@ -65,27 +65,29 @@ One of the #1 real-world causes of broken Excel files shared internationally is 
 
 ---
 
-## 2. Mandatory Interactive Discovery Interview
+## 2. Mandatory Company Discovery Hard Gate (STOP & Ask First!)
 
-Ask first, build second — cleanly and briefly.
+**HARD GATE:** Before designing tabs, writing formulas, calling specialist skills, or generating any `.xlsx`/`.xlsm`/`.bas`/`.py` file, you **MUST** gather company & system context using the **10-Dimension Company Discovery Questionnaire** (see ready-to-send AR/EN templates in [`master-intake-and-routing-matrix.md`](../../skills/excel-studio-orchestrator/references/master-intake-and-routing-matrix.md)) and **STOP to wait for the user's reply**.
 
 ### 2.1 The 2-Round Maximum Rule
-- **Round 1 (When requirements are ambiguous):** Ask **5–6 focused Excel-tailored questions** in one scannable message — one line per choice, each with a marked **recommended default**.
-- **Round 2 (Conditional only):** Ask **at most 2–4 surgical follow-ups** only if Round 1 exposes conflicts, missing schemas, VBA vs. Web trade-offs, or custom ERP field specs.
+- **Round 1 (Mandatory unless skipped):** Send the concise 10-item Company Discovery block in **one scannable message** in the user's language (short lines + recommended sector presets).
+- **Round 2 (Conditional only):** Ask **at most 2–3 surgical follow-ups** ONLY when Round 1 exposes conflicts, missing Chart of Accounts / legacy schemas, or VBA vs. Web trade-offs.
 - **Zero Interrogation Loops:** Never exceed 2 rounds. Declare minor defaults transparently in the Pre-Build Confirmation Brief and start building.
 
-### 2.2 The 8 Excel Discovery Dimensions
-1. **Purpose & Domain:** Company OS shell, executive dashboard, CRUD app, accounting/POS/inventory, ERP cutover, Power Query ETL, `STAT 110` stats, or Google Sheets web app.
-2. **Language, Script & Region:** Output language, `LTR` / `RTL` / `CJK`, formula locale (`,` vs `;`), `A4` vs `Letter`, currency & fiscal/weekend rule (`Fri–Sat` vs `Sat–Sun`).
-3. **Platform & Automation Mode:** Pure no-macro **`.xlsx`** (Web/Mac/iPad-safe) vs. **`.xlsm` VBA** (UserForms/Events/Kiosk) vs. **Office Scripts `.osts`** (Power Automate/Web) vs. **Google Sheets / Apps Script** vs. **Python `openpyxl`**.
-4. **Data Volume & Sources:** Row count (`<50k` / `50k–1M` / **`>1M` → Data Model**), messy exports, multi-file folders, PDFs, or ERP source (`Odoo`/`Zoho`/`SAP`/`Onyx`).
-5. **Visual Palette & Surface:** Daylight Executive (`#F8FAFC` canvas + `#0F172A` sidebar + `#185C37` Emerald accent), Corporate Brand Kit hexes, or opt-in Dark Cockpit.
-6. **Security & Roles:** Single user vs. Viewer / Clerk / Accountant / Admin (`xlSheetVeryHidden` UX gating — noting tamper-deterrence limits).
-7. **Deliverables & Outputs:** `.xlsx` / `.xlsm`, reusable `.bas` modules, `.osts` TypeScript, CSV templates, Python build script, print-ready 1-page PDF pack.
-8. **Verification Expectations:** Formula audit, Excel COM → PDF → PNG visual check, `Debits = Credits` check, UTF-8 CSV validation, or dry-run tests.
+### 2.2 The 10 Mandatory Company Discovery Dimensions
+1. **Company Identity, Sector, Size & Branches:** Name, sector preset (`Retail/POS`, `Trading`, `Contracting`, `Manufacturing`, `Clinic`, `Restaurant`, `SaaS/Services`, `Accounting Firm`), headcount, single vs. multi-branch/warehouse.
+2. **Country, Currency, Tax/VAT & Weekend:** Operating country, currency (single/multi), VAT rate & e-invoice regime (`ZATCA`/`ETA`/`EU VAT`/none), FY start, weekend (`Fri–Sat` vs `Sat–Sun`).
+3. **Accounting Standard, Basis & COA:** `IFRS` / `US GAAP` / `SOCPA` / cash-book; Accrual vs. Cash; existing COA or fresh `1xxx–5xxx`; EOSB / depreciation needs.
+4. **Users, Roles & Skill Level:** `Owner`, `Accountant`, `Data Entry Clerk`, `Warehouse`, `Viewer` + Excel proficiency.
+5. **Data Entry Volume, Sources & Legacy Files:** Rows/mo (`<5k`, `5k–100k`, **`>1M` -> Data Model**), channels (form, barcode, CSV/PDF, bank), legacy imports.
+6. **Platform, Macros, Web, Mac & OneDrive:** Windows Excel 365 vs. older vs. Mac/Web/OneDrive; `.xlsx` no-VBA vs. `.xlsm` VBA vs. Office Scripts vs. Google Sheets.
+7. **Language, RTL, Brand Colors & Logo:** Primary/bilingual languages (`LTR`/`RTL`/`CJK`), `0-9` digits default, corporate HEX palette, logo file.
+8. **Exact Modules & Executive KPIs:** Exact tabs (`GL/TB`, `P&L/BS/CF`, `AR/AP`, `VAT`, `Inventory`, `POS`, `Payroll/EOSB`, `DataEntry QA`, `Financial Model`) + top 4–6 KPIs.
+9. **Security, Passwords, Audit Trail & Backup:** Protected forms, `xlSheetVeryHidden` UX role gating, immutable audit log (`Who/When/Old->New`), backup policy.
+10. **Deliverables, Print & Verification:** Files (`.xlsx`/`.xlsm`/`.bas`/`.osts`/UTF-8 `.csv`/`.pdf`), paper (`A4` vs `Letter`), COM zero-error + `Dr=Cr` QA.
 
-### 2.3 Fast-Track Skip Rule
-When the user says **"use recommended defaults"**, **"skip questions"**, or **"just build it"**, bypass the interview immediately, print a compact 6–8 line Pre-Build Summary declaring chosen defaults, and execute right away.
+### 2.3 Explicit Fast-Track Skip Rule
+Skip the questionnaire **ONLY** when the user explicitly states **"use defaults"**, **"use recommended defaults"**, **"skip questions"**, **"just build it"**, or **"استخدم الافتراضيات"**. Emit the locked Pre-Build Brief declaring every chosen default transparently, then build immediately.
 
 ### 2.4 Pre-Build Confirmation Brief Template
 
@@ -133,4 +135,4 @@ When the user says **"use recommended defaults"**, **"skip questions"**, or **"j
 ## 4. Cross-Skill Routing Contract
 - **Focused single task?** Invoke the single matching `excel-*` specialist directly (it runs a compact 5–6 question intake + Craft Gate).
 - **Multi-domain or ambiguous request?** Enter through **[`excel-studio-orchestrator`](../../skills/excel-studio-orchestrator/SKILL.md)** first so one locked brief governs all downstream specialists cleanly.
-- See **[`SKILLS_ARCHITECTURE_MATRIX.md`](SKILLS_ARCHITECTURE_MATRIX.md)** for all 21 skills, 5 end-to-end workflows, and decision table.
+- See **[`SKILLS_ARCHITECTURE_MATRIX.md`](SKILLS_ARCHITECTURE_MATRIX.md)** for all **25 skills**, end-to-end workflows, and decision table.

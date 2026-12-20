@@ -1,62 +1,71 @@
-# Excel Agent Skills — 23 Ultra-Lean AI Skills for Company Interfaces, VBA Macros, Power Query, Modeling, Accounting/ERP & Google Sheets
+# Excel Agent Skills (`v1.2`) — 25 Standalone AI Skills for Company Interfaces, Corporate Accounting/GL, Data Entry Ops, VBA Macros, Power Query, Modeling, ERP & Google Sheets
 
-**An open-source, pure-English library of 23 standalone Excel, Spreadsheet & Automation AI Agent Skills (`1` Master Studio Orchestrator + `22` Granular Specialist Skills) across 5 domains** — distilled from **`17,160` unique YouTube videos (`4,663.4` hours · `1.31B` views)** and **`120` local training MP4s (`2.84 GB`)**, backed by **`148` curated practical ideas (`EX-001`–`EX-148`)**, **`4` copy-ready VBA `.bas` template modules**, a **live Excel-verified 7-tab Company Interface `.xlsx`**, and **both illustrated English & Arabic RTL PDF guides**.
+**An open-source, standalone pure-English library of 25 Excel, Spreadsheet & Automation AI Agent Skills (`1` Master Studio Orchestrator + `24` Granular Specialist Skills) across 5 domains** — distilled from **`17,160` unique YouTube videos (`4,663.4` hours · `1.31B` views)** and **`120` local training MP4s (`2.84 GB`)**, backed by **`148` curated practical ideas (`EX-001`–`EX-148`)**, **`4` copy-ready VBA `.bas` template modules**, a **live Excel-verified 7-tab Company Interface `.xlsx`**, and **both illustrated English & Arabic RTL PDF guides**.
 
-> **v7.2 Advanced Pro Mastery Update (Dec 20, 2026):** Expanded the pure-Excel evidence base to **`16,741` unique pure Excel videos** (`13,357` EN / `3,384` AR · `3,800.4` hrs · `1.28B` views — **`22,742` unique video union** adding `1,273` Google Sheets & `4,734` ERP/Odoo/Zoho/Accounting), shipped the live **13-tab [`templates/Excel_Advanced_Pro_Mastery_System.xlsx`](templates/Excel_Advanced_Pro_Mastery_System.xlsx)** (`TOTAL_ERRORS: 0`, `###: 0`, 5 native Excel COM charts), upgraded formula/form/custom-format/Paste Special references ([`advanced-excel-16k-corpus-distillation.md`](docs/research/advanced-excel-16k-corpus-distillation.md)), and rebuilt **both illustrated v7.2 PDF guides** (`EN` `12p` `3.60 MB` / `AR` `8p` `2.62 MB`).
+> **Engineered for Antigravity, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, and any `SKILL.md`-compatible agent** — enforces a **STOP-and-Ask 10-Dimension Company Discovery Hard Gate** before building any workbook, runs a **Native `/swarm` 6-role team** (plus Mode B sequential fallback), **works natively in any language worldwide (LTR · RTL · CJK · BiDi)**, and keeps idle startup across all 25 skills to **`993` est. tokens** (`927` YAML-payload-only) — or just **`36` tokens (`34` payload-only)** with `-Lean`!
 
-> **Engineered for Antigravity, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, and any `SKILL.md`-compatible agent** — **works natively in any language worldwide (LTR · RTL · CJK · BiDi)**, supports **Portable Swarm Mode** (with or without `/swarm`), keeps idle startup across all 23 skills to **`917` est. tokens** (`856` YAML-payload-only) — or just **`36` tokens (`34` payload-only)** with `-Lean`!
-
-[![23 Excel Skills](https://img.shields.io/badge/Excel%20Skills-23%20(1%20Orchestrator%20%2B%2022)-185C37?style=flat-square)](#complete-23-excel-skills-catalog)
-[![Mandatory EN Guide PDF](https://img.shields.io/badge/Mandatory%20EN%20PDF-12p%20v7.2%20(3.60%20MB)-059669?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
-[![Arabic RTL Guide PDF](https://img.shields.io/badge/Arabic%20RTL%20PDF-8p%20v7.2%20(2.62%20MB)-0F766E?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
-[![22,742 Videos + 120 MP4s](https://img.shields.io/badge/Distilled%20From-22%2C742%20Videos%20(16.7K%20Excel)-2563EB?style=flat-square)](#origin--evidence-base-17160-videos--120-local-mp4s)
+[![25 Excel Skills](https://img.shields.io/badge/Excel%20Skills-25%20(1%20Orchestrator%20%2B%2024)-185C37?style=flat-square)](#complete-25-excel-skills-catalog)
+[![Release v1.2](https://img.shields.io/badge/Release-v1.2%20Standalone-059669?style=flat-square)](#what-is-new-in-excel-v12)
+[![Mandatory EN Guide PDF](https://img.shields.io/badge/Mandatory%20EN%20PDF-14p%20Illustrated%20(2.81%20MB)-059669?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
+[![Arabic RTL Guide PDF](https://img.shields.io/badge/Arabic%20RTL%20PDF-8p%20Native%20Shaping%20(2.66%20MB)-0F766E?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
+[![17,160 Videos + 120 MP4s](https://img.shields.io/badge/Distilled%20From-17%2C160%20Videos%20%C2%B7%20120%20MP4s-2563EB?style=flat-square)](#origin--evidence-base-17160-videos--120-local-mp4s)
 [![4 VBA Modules](https://img.shields.io/badge/VBA%20Modules-4%20ASCII%2FChrW%20.bas%20Files-BE123C?style=flat-square)](#reusable-vba-template-modules-templatesvba_modules)
-[![Startup Tokens](https://img.shields.io/badge/Startup%20Tokens-917%20tok%20%7C%20-Lean%3A%2036-16A34A?style=flat-square)](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)
-[![Portable Swarm](https://img.shields.io/badge/Portable%20Swarm-Mode%20A%20%2F%20Mode%20B-4F46E5?style=flat-square)](docs/guides/PORTABLE_SWARM_PROTOCOL.md)
+[![Startup Tokens](https://img.shields.io/badge/Startup%20Tokens-993%20tok%20%7C%20-Lean%3A%2036-16A34A?style=flat-square)](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)
+[![Native /swarm 6-Role](https://img.shields.io/badge/Swarm-6--Role%20Native%20%2F%20Sequential-4F46E5?style=flat-square)](docs/guides/PORTABLE_SWARM_PROTOCOL.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+
+---
+
+## What Is New in Excel `v1.2`
+
+- **25 Standalone Skills (`+2` dedicated operational skills, Domain 5 = `8` skills):**
+  - **`#24` [`excel-corporate-accounting-and-gl`](skills/excel-corporate-accounting-and-gl/SKILL.md)** — Full Chart of Accounts (`1xxx–5xxx`), Double-Entry GL, Trial Balance (Unadjusted/Adjusted/Post-Closing), P&L, Balance Sheet (`A=L+E`), Indirect Cash Flow, Month-End Close, VAT/e-invoicing (`ZATCA`/`ETA`/`EU`), AR/AP Aging, Bank Recon, Fixed Assets (`SLN`/`DDB`/`SYD`), Payroll & End-of-Service Benefit (`EOSB`).
+  - **`#25` [`excel-data-entry-operations-and-qa`](skills/excel-data-entry-operations-and-qa/SKILL.md)** — High-speed keyboard clerk workflows, Append-Only Staging Table (`Raw → Clean → Validate → Post`), `@` Text lock for 14+ digit IDs/IBAN/Barcodes, Arabic-normalized duplicate queue, Exception Quarantine, immutable audit trail & operator throughput SLA KPIs.
+- **STOP-and-Ask 10-Dimension Company Discovery Hard Gate:** Enforced in [`AGENTS.md`](AGENTS.md), [`excel-studio-orchestrator`](skills/excel-studio-orchestrator/SKILL.md), and [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) — agents must interview the user across 10 company dimensions (with ready **English AND Arabic** templates + **8 Sector Presets**) before building any workbook (skippable only on explicit *"use defaults / just build it"*).
+- **Native `/swarm` 6-Role Team:** [`PORTABLE_SWARM_PROTOCOL.md`](docs/guides/PORTABLE_SWARM_PROTOCOL.md) defines `orchestrator/intake`, `accounting`, `data-entry`, `ui-shell-vba`, `formulas-bi`, and `qa-verifier` (plus Mode B sequential handoff for single-agent tools).
 
 ---
 
 ## Mandatory English & Arabic RTL Guide PDFs
 
-> **REQUIRED CORE DELIVERABLE:** **[`docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`](docs/Excel_Agent_Skills_Complete_Guide_EN.pdf)** (**`12`-page v7.2 Light Editorial Edition**, `3.60 MB`, `11` TOC bookmarks, `70` clickable links) is a **mandatory companion manual** installed beside these 23 skills — covering the 5-domain architecture, token budget chart, Company Interface LTR/RTL wireframe, 4 VBA `.bas` modules, **all 8 live renders of the 13-tab `Excel_Advanced_Pro_Mastery_System.xlsx`**, v1.0 App-Shell showcase, `16,741` pure-Excel corpus & curricula, ecosystem comparison, and installation.
+> **REQUIRED CORE DELIVERABLE:** **[`docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`](docs/Excel_Agent_Skills_Complete_Guide_EN.pdf)** (**`14`-page Excel `v1.2` Light Editorial Edition**, `2.81 MB`, `14` TOC bookmarks, `52` clickable links) is a **mandatory companion manual** installed beside these 25 skills — covering the 5-domain architecture, token budget chart, Company Interface LTR/RTL wireframe, 4 VBA `.bas` modules, live Excel renders, Financial Modeling, MCP, Corporate Accounting/GL & Data Entry Ops spotlights, ecosystem comparison, verified YouTube directory, and 10-Dimension Intake / `/swarm` protocols.
 >
-> - **Arabic RTL Companion Guide:** **[`docs/Excel_Skills_Guide_AR.pdf`](docs/Excel_Skills_Guide_AR.pdf)** (**`8`-page v7.2 Native RTL Edition**, `2.62 MB`, `8` Arabic TOC bookmarks, `54` clickable links) — built via Chromium `dir="rtl"` + `Segoe UI` so Arabic shaping and BiDi are 100% native and connected.
+> - **Arabic RTL Companion Guide:** **[`docs/Excel_Skills_Guide_AR.pdf`](docs/Excel_Skills_Guide_AR.pdf)** (**`8`-page Excel `v1.2` Native RTL Edition**, `2.66 MB`, `8` Arabic TOC bookmarks, `15` clickable links) — built via Chromium `dir="rtl"` + `Segoe UI` so Arabic shaping and BiDi are 100% native and connected.
 > - **Automatic enforcement:** Both [`scripts/install-skills.ps1`](scripts/install-skills.ps1) and [`scripts/install-skills.sh`](scripts/install-skills.sh) automatically copy `Excel_Agent_Skills_Complete_Guide_EN.pdf` beside installed skill folders, validate `%PDF-` header + size `>10 KB`, and fail loudly if missing or corrupted.
 > - **Direct HTTPS fallback:** [`https://raw.githubusercontent.com/HusamJad2003/excel-agent-skills/main/docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`](https://raw.githubusercontent.com/HusamJad2003/excel-agent-skills/main/docs/Excel_Agent_Skills_Complete_Guide_EN.pdf)
-> - **Agent policy file:** See [`AGENTS.md`](AGENTS.md) (`308` est. tokens — `<350` target).
+> - **Agent policy file:** See [`AGENTS.md`](AGENTS.md) (`284` est. tokens — `<350` target).
 
 ---
 
 ## Origin & Evidence Base (`17,160` Videos + `120` Local MP4s)
 
-This repository distills a verified, zero-duplicate research library into **23 modular `SKILL.md` skills** and **`46` unabridged `references/*.md` runbooks** (`490,583` bytes under `skills/`):
+This repository distills a verified, zero-duplicate research library into **25 modular `SKILL.md` skills** and **`50` unabridged `references/*.md` runbooks** (`549,399` bytes under `skills/`):
 
 - **`12,426` Excel & Google Sheets videos** (`3,017.7` hours) — covering Company UI shells, Macros/VBA/UserForms, Office Scripts, Power Query, Pivot/DAX, Charts, Statistics/MegaStat, Google Sheets, Apps Script, Copilot & Python in Excel.
 - **`4,734` ERP, Odoo, Zoho, Accounting & Data Entry videos** (`1,645.7` hours) — zero overlap across catalogs (**`17,160` unique videos · `4,663.4` total hours · `1,305,020,101` views · `17,031,550` likes · `12,411` EN / `4,749` AR**).
 - **`120` local training MP4 courses** (`2.84 GB` across `erp/`, `odoo/`, `zoho/`, `محاسبة/`).
 - **`148` curated practical ideas & apps (`EX-001`–`EX-148`)** in [`EXCEL_IDEAS_ENCYCLOPEDIA.md`](docs/guides/EXCEL_IDEAS_ENCYCLOPEDIA.md), plus **99 verified YouTube URLs** distilled in [`excel-video-library-distillation.md`](docs/research/excel-video-library-distillation.md).
-- **Competitive Gap Closure (`#22` & `#23`):** Added after a comprehensive local + public GitHub/MCP sweep ([`comprehensive-excel-ecosystem-and-local-inventory.md`](docs/research/comprehensive-excel-ecosystem-and-local-inventory.md)) to close gaps in institutional Financial Modeling (DCF/LBO/3-statement/SaaS/Comps) and Forensic Audit + Excel MCP server control (`haris-musa`, `negokaz`, `xlwings`, `OfficeCLI`).
+- **Competitive Gap Closure (`#22`–`#25`):** Added institutional Financial Modeling (DCF/LBO/3-statement/SaaS/Comps), Forensic Audit + Excel MCP server control (`haris-musa`, `negokaz`, `xlwings`, `OfficeCLI`), full Corporate Accounting/GL (`#24`), and Data Entry Ops & QA (`#25`) — see [`comprehensive-excel-ecosystem-and-local-inventory.md`](docs/research/comprehensive-excel-ecosystem-and-local-inventory.md).
 
 ---
 
-## 5-Domain Architecture & v7.1 Ultra-Lean Token Footprint
+## 5-Domain Architecture & Standalone `v1.2` Token Footprint
 
-![5-Domain Architecture: 1 Master Orchestrator + 22 Specialist Skills](docs/assets/overview/architecture_5_domains.png)
-*Light editorial architecture diagram rendered via Chromium SVG. See [`docs/guides/SKILLS_ARCHITECTURE_MATRIX.md`](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md) for end-to-end workflows and cross-skill handoffs.*
+![5-Domain Architecture: 1 Master Orchestrator + 24 Specialist Skills](docs/assets/overview/architecture_5_domains.png)
+*Light editorial architecture diagram rendered via Chromium SVG (`v1.2`). See [`docs/guides/SKILLS_ARCHITECTURE_MATRIX.md`](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md) for end-to-end workflows and cross-skill handoffs.*
 
-![v7.1 Ultra-Lean Startup and Active Token Footprint Across All 23 Skills](docs/assets/overview/token_budget_breakdown.png)
-*Measured directly from `skills/*/SKILL.md` & `references/*.md`. Note: diagram headers show YAML-payload-only counts (`856` startup / `34` `-Lean`); inclusive of `---` delimiters (matching `powerpoint-agent-skills`), startup is **`917`** (`36` `-Lean`). Full tables in [`docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md`](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md).*
+![Excel v1.2 Startup and Active Token Footprint Across All 25 Skills](docs/assets/overview/token_budget_breakdown.png)
+*Measured directly from `skills/*/SKILL.md` & `references/*.md`. Note: diagram headers show YAML-payload-only counts (`927` startup / `34` `-Lean`); inclusive of `---` delimiters, startup is **`993`** (`36` `-Lean`). Full tables in [`docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md`](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md).*
 
 | Layer / Scenario | `chars/4` (incl. `---`) | YAML-payload-only | `words×1.33` | Files |
 | :--- | ---: | ---: | ---: | ---: |
 | **Startup (`-Lean` Orchestrator Only)** | **`36`** | **`34`** | **`23`** | `1` header |
-| **Startup Discovery (All 23 YAML Headers)** | **`917`** | **`856`** | **`542`** | `23` headers |
-| **All Active (`fm + body` sum)** | **`10,096`** | **`10,082`** | **`5,813`** | `23` `SKILL.md` |
-| **Avg 1-Skill Active Load** | **`439`** | **`438`** | **`253`** | `1` skill |
-| **On-Demand `references/`** *(loaded 1 at a time)* | **`111,236`** | — | **`80,941`** | `46` `.md` files |
+| **Startup Discovery (All 25 YAML Headers)** | **`993`** | **`927`** | **`592`** | `25` headers |
+| **All Active (`fm + body` sum)** | **`11,097`** | **`11,079`** | **`6,417`** | `25` `SKILL.md` |
+| **Avg 1-Skill Active Load** | **`444`** | **`443`** | **`257`** | `1` skill |
+| **On-Demand `references/`** *(loaded 1 at a time)* | **`124,392`** | — | **`90,283`** | `50` `.md` files |
 | **Reusable VBA Templates (`templates/vba_modules/`)** | **`15,265`** | — | **`8,246`** | `4` `.bas` files |
-| **Companion `AGENTS.md`** | **`308`** | — | **`173`** | `1` file |
+| **Companion `AGENTS.md`** | **`284`** | — | **`161`** | `1` file |
 
 ---
 
@@ -96,23 +105,23 @@ All **4** production `.bas` modules (`1,565` lines · `62,624` bytes · `40` uni
 | **[`modExportPDF.bas`](templates/vba_modules/modExportPDF.bas)** | `15.1 KB` | `SanitizeFileName`, `EnsureOutputFolder`, timestamped paths, `PrintCommunication`-batched A4/Letter 1-page setup, sheet/receipt/multi-sheet PDF export (always ungroups!) |
 
 ### Cross-Repository PowerPoint Macro & Micro-Interaction Coverage (`Skill #27`)
-During this project, our sister repository **[`HusamJad2003/powerpoint-agent-skills`](https://github.com/HusamJad2003/powerpoint-agent-skills)** was also audited for both meanings of Arabic *"الميكرو"* (**Macros/VBA** + **Micro-interactions**). A new dedicated **Skill #27 (`ppt-vba-macros-and-micro-interactions`)** (`40` startup / `440` active `c/4` + 2 deep refs covering `.pptm`, Trust Center, `customUI14.xml`, `WithEvents`, Excel↔PPT late-bound COM bridge, Arabic `ChrW$`, `90%` press, hover zoom, live RTL progress bars, `DoEvents` countdown timers, and `modQuizEngine`) was added on disk cleanly as a v7.2 add-on alongside the core 26 PowerPoint skills.
+Our sister repository **[`HusamJad2003/powerpoint-agent-skills`](https://github.com/HusamJad2003/powerpoint-agent-skills)** also includes a dedicated **Skill #27 (`ppt-vba-macros-and-micro-interactions`)** covering both meanings of Arabic *"الميكرو"* (**Macros/VBA** `.pptm`, Trust Center, `customUI14.xml`, `WithEvents`, Excel↔PPT bridge, Arabic `ChrW$` + **Micro-interactions** `90%` press, hover zoom, live RTL progress bars, `DoEvents` timers, and `modQuizEngine`).
 
 ---
 
-## Works in Any Language · Portable Swarm · Flagship Guides
+## Works in Any Language · 10-Dim Discovery Gate · Native `/swarm`
 
-- **Universal Script & Locale Execution:** [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) — LTR/RTL/CJK/Indic/BiDi rules, `,` vs `;` formula locale safety (never `.FormulaLocal`), `DisplayRightToLeft`, `A4` vs `Letter`, UTF-8 BOM vs no-BOM CSV rules, `NETWORKDAYS.INTL`, `ChrW` VBA, 2-round intake interview, and Anti-AI-Slop Craft Gate.
-- **Portable Swarm Mode:** [`PORTABLE_SWARM_PROTOCOL.md`](docs/guides/PORTABLE_SWARM_PROTOCOL.md) — Mode A parallel `/swarm` + Mode B sequential 5-role handoff (`<150`-token `[SWARM-STATE v1]` block) for single-agent tools.
+- **Universal Script, Locale & Hard STOP Gate:** [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) — LTR/RTL/CJK/Indic/BiDi rules, `,` vs `;` formula safety (never `.FormulaLocal`), `DisplayRightToLeft`, `A4` vs `Letter`, UTF-8 BOM vs no-BOM CSV rules, `NETWORKDAYS.INTL`, `ChrW` VBA, **10-Dimension STOP-and-Ask Company Discovery Hard Gate**, and Anti-AI-Slop Craft Gate.
+- **Native `/swarm` 6-Role Team & Sequential Fallback:** [`PORTABLE_SWARM_PROTOCOL.md`](docs/guides/PORTABLE_SWARM_PROTOCOL.md) — Mode A parallel `/swarm` (`orchestrator/intake`, `accounting`, `data-entry`, `ui-shell-vba`, `formulas-bi`, `qa-verifier`) + Mode B sequential handoff (`<150`-token `[SWARM-STATE v1]` block).
 
 | Resource | Description |
 | :--- | :--- |
-| **[Mandatory EN Guide PDF (`REQUIRED`)](docs/Excel_Agent_Skills_Complete_Guide_EN.pdf)** | `14`p illustrated manual (`2.79 MB`, `52` links, `14` bookmarks) |
-| **[Arabic RTL Companion Guide PDF](docs/Excel_Skills_Guide_AR.pdf)** | `8`p native RTL shaped Arabic executive guide (`2.62 MB`, `8` bookmarks) |
+| **[Mandatory EN Guide PDF (`REQUIRED`)](docs/Excel_Agent_Skills_Complete_Guide_EN.pdf)** | `14`p illustrated `v1.2` manual (`2.81 MB`, `52` links, `14` bookmarks) |
+| **[Arabic RTL Companion Guide PDF](docs/Excel_Skills_Guide_AR.pdf)** | `8`p native RTL shaped Arabic `v1.2` guide (`2.66 MB`, `8` bookmarks) |
 | **[Company Interface UI Blueprint](docs/guides/COMPANY_INTERFACE_UI_BLUEPRINT.md)** | 3-zone LTR/RTL shell wireframes, RBAC, palettes, No-VBA vs VBA toggle |
-| **[Excel Ideas Encyclopedia (`148` Entries)](docs/guides/EXCEL_IDEAS_ENCYCLOPEDIA.md)** | Curated `EX-001`–`EX-148` catalog mapped across all `23` skills |
-| **[Skills Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | 5-domain Mermaid diagram, workflows A–F & decision table |
-| **[Token Budget & Benchmarks](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)** | Exact 23-skill `chars/4`, payload-only & `words×1.33` tables + repro script |
+| **[Excel Ideas Encyclopedia (`148` Entries)](docs/guides/EXCEL_IDEAS_ENCYCLOPEDIA.md)** | Curated `EX-001`–`EX-148` catalog mapped across skills |
+| **[Skills Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | 5-domain Mermaid diagram, workflows & decision table |
+| **[Token Budget & Benchmarks](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)** | Exact 25-skill `chars/4`, payload-only & `words×1.33` tables + repro script |
 | **[Ecosystem Comparison](docs/guides/ECOSYSTEM_COMPARISON.md)** | Objective comparison vs `anthropics/skills`, `financial-services`, `OfficeCLI`, Excel MCP servers |
 | **[Video Library Distillation](docs/research/excel-video-library-distillation.md)** | `17,160` videos + `120` MP4s (`99` verified YouTube URLs) |
 | **[Company UI & Macro Patterns](docs/research/excel-company-ui-and-macro-patterns.md)** | `SHOW.TOOLBAR`, `customUI14.xml`, `xlSheetVeryHidden`, Office Scripts vs VBA, RTL |
@@ -121,23 +130,23 @@ During this project, our sister repository **[`HusamJad2003/powerpoint-agent-ski
 
 ---
 
-## Complete 23 Excel Skills Catalog
+## Complete 25 Excel Skills Catalog
 
-> **`Startup`** = YAML header tokens (`chars/4`, incl. `---`; **`917`** total, or **`36`** in `-Lean`) | **`Active`** = `Startup + SKILL.md` body (`chars/4`; avg **`439`**). All **`46` `references/*.md`** load strictly on demand.
+> **`Startup`** = YAML header tokens (`chars/4`, incl. `---`; **`993`** total, or **`36`** in `-Lean`) | **`Active`** = `Startup + SKILL.md` body (`chars/4`; avg **`444`**). All **`50` `references/*.md`** load strictly on demand.
 
 ### Master Studio Orchestrator (`1 Skill`)
 | # | Skill | Startup | Active | Expert Summary & Reference Links |
 | :-: | :--- | ---: | ---: | :--- |
-| **1** | [`excel-studio-orchestrator`](skills/excel-studio-orchestrator/SKILL.md) | `36` | `658` | 2-round intake brief, locale/RTL/`,`-vs-`;` lock, routes all **22** specialists, Portable Swarm & mandatory EN PDF. [Intake](skills/excel-studio-orchestrator/references/master-intake-and-routing-matrix.md) · [Locales](skills/excel-studio-orchestrator/references/global-locale-rtl-and-separator-matrix.md) |
+| **1** | [`excel-studio-orchestrator`](skills/excel-studio-orchestrator/SKILL.md) | `36` | `687` | **STOP-and-Ask 10-Dim Company Discovery Hard Gate**, EN/AR interview templates, 8 Sector Presets, locale/RTL/`,`-vs-`;` lock, routes all **24** specialists, Native `/swarm` & mandatory EN PDF. [Intake](skills/excel-studio-orchestrator/references/master-intake-and-routing-matrix.md) · [Locales](skills/excel-studio-orchestrator/references/global-locale-rtl-and-separator-matrix.md) |
 
 ### Domain 1: Company UI & Core Craft (`5 Skills`)
 | # | Skill | Startup | Active | Expert Summary & Reference Links |
 | :-: | :--- | ---: | ---: | :--- |
 | **2** | [`excel-company-interface-app-shell`](skills/excel-company-interface-app-shell/SKILL.md) | `40` | `486` | **FLAGSHIP.** Desktop-app shell in Excel: Splash/Login, dark/light sidebar mirrored for RTL, hidden Ribbon/tabs kiosk mode, `xlSheetVeryHidden` roles, No-VBA & VBA modes, safe restore. [Shell](skills/excel-company-interface-app-shell/references/app-shell-architecture-and-no-vba-sidebar.md) · [Kiosk](skills/excel-company-interface-app-shell/references/kiosk-mode-role-security-and-restore-macros.md) |
 | **3** | [`excel-ribbon-buttons-and-shortcuts`](skills/excel-ribbon-buttons-and-shortcuts/SKILL.md) | `40` | `438` | Official M365 Ribbon paths, 45+ Win/Mac shortcuts, QAT, `customUI14.xml` custom ribbons & RTL KeyTips. [Atlas](skills/excel-ribbon-buttons-and-shortcuts/references/master-ribbon-paths-and-shortcuts-atlas.md) · [XML](skills/excel-ribbon-buttons-and-shortcuts/references/custom-ribbon-xml-customui14.md) |
-| **4** | [`excel-spreadsheet-design-and-themes`](skills/excel-spreadsheet-design-and-themes/SKILL.md) | `41` | `472` | 3-tier color tokens, 60-30-10, WCAG contrast, colorblind-safe, script-safe fonts, `###`-free widths, `Data`/`Calc`/`UI`/`Archive` layers. [Tokens](skills/excel-spreadsheet-design-and-themes/references/color-tokens-wcag-and-theme-xml.md) · [Craft](skills/excel-spreadsheet-design-and-themes/references/workbook-architecture-and-formatting-craft.md) |
+| **4** | [`excel-spreadsheet-design-and-themes`](skills/excel-spreadsheet-design-and-themes/SKILL.md) | `41` | `478` | 3-tier color tokens, 60-30-10, WCAG contrast, colorblind-safe, script-safe fonts, `###`-free widths, `Data`/`Calc`/`UI`/`Archive` layers. [Tokens](skills/excel-spreadsheet-design-and-themes/references/color-tokens-wcag-and-theme-xml.md) · [Craft](skills/excel-spreadsheet-design-and-themes/references/workbook-architecture-and-formatting-craft.md) |
 | **5** | [`excel-printing-pdf-and-page-setup`](skills/excel-printing-pdf-and-page-setup/SKILL.md) | `40` | `412` | 1-page Print Area, Landscape/Portrait, `Print Titles`, `Ungroup` multi-sheet guard, `A4` vs `Letter` & batch PDF export. [Setup](skills/excel-printing-pdf-and-page-setup/references/page-setup-scaling-and-multisheet-printing.md) · [Batch PDF](skills/excel-printing-pdf-and-page-setup/references/batch-pdf-export-and-vba-automation.md) |
-| **6** | [`excel-forms-data-entry-and-validation`](skills/excel-forms-data-entry-and-validation/SKILL.md) | `41` | `425` | High-speed Data Entry forms, Form Controls, cascading dropdowns, duplicate blockers, timestamps, barcodes & protected input sheets. [Forms](skills/excel-forms-data-entry-and-validation/references/data-entry-forms-controls-and-protection.md) · [Validation](skills/excel-forms-data-entry-and-validation/references/validation-cascading-duplicates-and-barcodes.md) |
+| **6** | [`excel-forms-data-entry-and-validation`](skills/excel-forms-data-entry-and-validation/SKILL.md) | `41` | `433` | High-speed Data Entry forms, Form Controls, cascading dropdowns, duplicate blockers, timestamps, barcodes & protected input sheets. [Forms](skills/excel-forms-data-entry-and-validation/references/data-entry-forms-controls-and-protection.md) · [Validation](skills/excel-forms-data-entry-and-validation/references/validation-cascading-duplicates-and-barcodes.md) |
 
 ### Domain 2: Macros, VBA & Automation (`4 Skills` + `4 .bas` Modules)
 | # | Skill | Startup | Active | Expert Summary & Reference Links |
@@ -150,7 +159,7 @@ During this project, our sister repository **[`HusamJad2003/powerpoint-agent-ski
 ### Domain 3: Formulas, Cleaning, Power Query & Stats (`4 Skills`)
 | # | Skill | Startup | Active | Expert Summary & Reference Links |
 | :-: | :--- | ---: | ---: | :--- |
-| **11** | [`excel-formulas-dynamic-arrays-and-lambda`](skills/excel-formulas-dynamic-arrays-and-lambda/SKILL.md) | `42` | `378` | `XLOOKUP`, `FILTER`/`UNIQUE`/`SORT`, `VSTACK`, `LET`/`LAMBDA`/`BYROW`, `GROUPBY`/`PIVOTBY`, `REGEX*`, financial & date formulas, `#SPILL!` fixes. [Arrays](skills/excel-formulas-dynamic-arrays-and-lambda/references/lookup-dynamic-arrays-and-groupby.md) · [Lambda](skills/excel-formulas-dynamic-arrays-and-lambda/references/lambda-text-regex-financial-and-dates.md) |
+| **11** | [`excel-formulas-dynamic-arrays-and-lambda`](skills/excel-formulas-dynamic-arrays-and-lambda/SKILL.md) | `42` | `413` | `XLOOKUP`, `FILTER`/`UNIQUE`/`SORT`, `VSTACK`, `LET`/`LAMBDA`/`BYROW`, `GROUPBY`/`PIVOTBY`, `REGEX*`, financial & date formulas, `#SPILL!` fixes. [Arrays](skills/excel-formulas-dynamic-arrays-and-lambda/references/lookup-dynamic-arrays-and-groupby.md) · [Lambda](skills/excel-formulas-dynamic-arrays-and-lambda/references/lambda-text-regex-financial-and-dates.md) |
 | **12** | [`excel-data-cleaning-and-tables`](skills/excel-data-cleaning-and-tables/SKILL.md) | `40` | `419` | `Ctrl+T` Tables, `TRIM`/`CLEAN`/`CHAR(160)`, Arabic Alef/Ya/Tatweel normalization, Flash Fill, Blanks fill-down, date/number rescue & audits. [Tables](skills/excel-data-cleaning-and-tables/references/tables-structured-refs-and-cleaning-pipeline.md) · [Arabic/Clean](skills/excel-data-cleaning-and-tables/references/text-arabic-normalization-and-error-auditing.md) |
 | **13** | [`excel-power-query-etl-and-m-code`](skills/excel-power-query-etl-and-m-code/SKILL.md) | `40` | `402` | `From Folder`/CSV/XLSX/PDF/Web/SAP ETL, `~$` temp exclusion, `Unpivot`, Merge/Append, M functions, Query Folding & Data Model (`>1M` rows). [ETL](skills/excel-power-query-etl-and-m-code/references/sources-profiling-cleaning-and-reshaping.md) · [M/Folding](skills/excel-power-query-etl-and-m-code/references/merges-m-functions-folding-and-data-model.md) |
 | **14** | [`excel-statistics-and-megastat-addin`](skills/excel-statistics-and-megastat-addin/SKILL.md) | `40` | `420` | `MegaStat.xlam` install/unblock/missing-menu fix, Analysis ToolPak, *t*-tests, Chi-Square, ANOVA, Regression, `p-value` interpretation & Solver. [Install](skills/excel-statistics-and-megastat-addin/references/megastat-install-bilingual-and-toolpak.md) · [Tests](skills/excel-statistics-and-megastat-addin/references/statistical-tests-interpretation-and-solver.md) |
@@ -162,15 +171,17 @@ During this project, our sister repository **[`HusamJad2003/powerpoint-agent-ski
 | **16** | [`excel-charts-visuals-and-mckinsey-graphics`](skills/excel-charts-visuals-and-mckinsey-graphics/SKILL.md) | `41` | `427` | McKinsey Radial Bar, Waterfall, Bullet, Speedometer Gauge, Bar Gantt, Heatmaps, Sparklines, 100% progress bars & Okabe-Ito palettes. [McKinsey](skills/excel-charts-visuals-and-mckinsey-graphics/references/mckinsey-radial-donut-waterfall-and-bullet.md) · [KPIs](skills/excel-charts-visuals-and-mckinsey-graphics/references/gantt-heatmap-sparklines-progress-and-kpi-cards.md) |
 | **17** | [`excel-interactive-dashboards-and-micro-ux`](skills/excel-interactive-dashboards-and-micro-ux/SKILL.md) | `42` | `441` | **FLAGSHIP.** `Data`/`KPIs`/`Dashboard` separation, tabbed switchers, active pills, `▲/▼` deltas, Camera Tool, Split-Screen & live-linked PPT charts. [Arch](skills/excel-interactive-dashboards-and-micro-ux/references/dashboard-architecture-navigation-and-split-screen.md) · [Micro-UX](skills/excel-interactive-dashboards-and-micro-ux/references/micro-ux-controls-camera-tool-and-ppt-link.md) |
 
-### Domain 5: Business Apps, ERP, Sheets, AI, Financial Modeling & MCP (`6 Skills`)
+### Domain 5: Business Apps, Accounting/GL, Data Entry Ops, ERP, Sheets, AI, Modeling & MCP (`8 Skills`)
 | # | Skill | Startup | Active | Expert Summary & Reference Links |
 | :-: | :--- | ---: | ---: | :--- |
-| **18** | [`excel-accounting-inventory-pos-and-hr-apps`](skills/excel-accounting-inventory-pos-and-hr-apps/SKILL.md) | `39` | `401` | COA, Double-Entry (`Dr=Cr`), Trial Balance, P&L, Balance Sheet, Bank Recon, VAT/E-Invoice, Stock FIFO/WAC, POS Billing, Payroll/HR & CMMS. [GL/VAT](skills/excel-accounting-inventory-pos-and-hr-apps/references/accounting-statements-bank-vat.md) · [POS/HR](skills/excel-accounting-inventory-pos-and-hr-apps/references/inventory-pos-payroll-cmms-apps.md) |
+| **18** | [`excel-accounting-inventory-pos-and-hr-apps`](skills/excel-accounting-inventory-pos-and-hr-apps/SKILL.md) | `39` | `455` | Operational SMB suite: Stock FIFO/WAC, POS Billing & Receipt, Payroll/Attendance/HR Tracker, CMMS & cross-link to `#24` GL/TB/Tax. [GL/VAT](skills/excel-accounting-inventory-pos-and-hr-apps/references/accounting-statements-bank-vat.md) · [POS/HR](skills/excel-accounting-inventory-pos-and-hr-apps/references/inventory-pos-payroll-cmms-apps.md) |
 | **19** | [`excel-erp-odoo-zoho-migration-and-bridge`](skills/excel-erp-odoo-zoho-migration-and-bridge/SKILL.md) | `40` | `426` | Excel ↔ Odoo, Zoho Books/Inventory, SAP, Onyx Pro, ERPNext, QuickBooks & Xero templates, UTF-8 Arabic CSV hygiene, Opening Balances & scaling rules. [Templates](skills/excel-erp-odoo-zoho-migration-and-bridge/references/erp-import-export-templates.md) · [Hygiene](skills/excel-erp-odoo-zoho-migration-and-bridge/references/utf8-hygiene-reconciliation-and-scaling.md) |
 | **20** | [`excel-google-sheets-and-apps-script`](skills/excel-google-sheets-and-apps-script/SKILL.md) | `39` | `439` | `QUERY`, `IMPORTRANGE`, `ARRAYFORMULA`, `GOOGLEFINANCE`, AppSheet, Apps Script triggers/menus/Gmail/PDF/`n8n` webhooks & Excel parity traps. [Sheets](skills/excel-google-sheets-and-apps-script/references/sheets-formulas-and-appsheet.md) · [Apps Script](skills/excel-google-sheets-and-apps-script/references/apps-script-automation-and-n8n.md) |
 | **21** | [`excel-ai-copilot-python-and-openpyxl`](skills/excel-ai-copilot-python-and-openpyxl/SKILL.md) | `40` | `450` | M365 Copilot & Agent Mode, `=PY()` Python in Excel, prompt-injection guards on untrusted sheets & headless `openpyxl`/`xlsxwriter`/`xlwings` RTL generation. [Copilot/PY](skills/excel-ai-copilot-python-and-openpyxl/references/copilot-agent-mode-and-py-in-excel.md) · [openpyxl](skills/excel-ai-copilot-python-and-openpyxl/references/openpyxl-xlsxwriter-xlwings-guide.md) |
-| **22** | [`excel-financial-modeling-and-valuation`](skills/excel-financial-modeling-and-valuation/SKILL.md) | `39` | `417` | **NEW GAP FILL.** DCF, WACC, Terminal Value, LBO debt sweep, 3-statement forecast (`BS=0`), circular-ref switch, 1D/2D sensitivity, SaaS ARR/Cohort, Comps, CFO 4-color convention & Sharia note. [DCF/LBO](skills/excel-financial-modeling-and-valuation/references/three-statement-dcf-and-lbo.md) · [SaaS/Comps](skills/excel-financial-modeling-and-valuation/references/saas-comps-sensitivity-and-color-rules.md) |
-| **23** | [`excel-audit-and-mcp-workbook-control`](skills/excel-audit-and-mcp-workbook-control/SKILL.md) | `39` | `440` | **NEW GAP FILL.** Multi-scope forensic audit (hardcodes, unit drift, off-by-one `SUM`, `xlSheetVeryHidden`), `defusedxml` + headless recalc & Excel MCP server matrix (`haris-musa`/`negokaz`/`xlwings`/`OfficeCLI`). [Audit](skills/excel-audit-and-mcp-workbook-control/references/forensic-workbook-audit-and-recalc.md) · [MCP](skills/excel-audit-and-mcp-workbook-control/references/excel-mcp-servers-and-officecli-guide.md) |
+| **22** | [`excel-financial-modeling-and-valuation`](skills/excel-financial-modeling-and-valuation/SKILL.md) | `39` | `417` | DCF, WACC, Terminal Value, LBO debt sweep, 3-statement forecast (`BS=0`), circular-ref switch, 1D/2D sensitivity, SaaS ARR/Cohort, Comps, CFO 4-color convention & Sharia note. [DCF/LBO](skills/excel-financial-modeling-and-valuation/references/three-statement-dcf-and-lbo.md) · [SaaS/Comps](skills/excel-financial-modeling-and-valuation/references/saas-comps-sensitivity-and-color-rules.md) |
+| **23** | [`excel-audit-and-mcp-workbook-control`](skills/excel-audit-and-mcp-workbook-control/SKILL.md) | `39` | `440` | Multi-scope forensic audit (hardcodes, unit drift, off-by-one `SUM`, `xlSheetVeryHidden`), `defusedxml` + headless recalc & Excel MCP server matrix (`haris-musa`/`negokaz`/`xlwings`/`OfficeCLI`). [Audit](skills/excel-audit-and-mcp-workbook-control/references/forensic-workbook-audit-and-recalc.md) · [MCP](skills/excel-audit-and-mcp-workbook-control/references/excel-mcp-servers-and-officecli-guide.md) |
+| **24** | [`excel-corporate-accounting-and-gl`](skills/excel-corporate-accounting-and-gl/SKILL.md) | `37` | `426` | **NEW `v1.2`.** Full COA (`1xxx–5xxx`), Double-Entry GL (`Dr=Cr`), Trial Balance, P&L, Balance Sheet (`A=L+E`), Indirect Cash Flow, Month-End Close, VAT/ZATCA/ETA, AR/AP Aging, Bank Recon, Fixed Assets & EOSB. [GL/TB/FS](skills/excel-corporate-accounting-and-gl/references/coa-journal-trial-balance-and-statements.md) · [Tax/AR/EOSB](skills/excel-corporate-accounting-and-gl/references/tax-vat-reconciliation-ar-ap-and-eosb.md) |
+| **25** | [`excel-data-entry-operations-and-qa`](skills/excel-data-entry-operations-and-qa/SKILL.md) | `39` | `443` | **NEW `v1.2`.** High-speed keyboard clerk workflows, Append-Only Staging Table (`Raw → Post`), `@` Text ID/IBAN/Barcode lock, Arabic duplicate queue, Exception Quarantine, immutable audit trail & operator SLA KPIs. [Staging](skills/excel-data-entry-operations-and-qa/references/high-speed-clerk-workflows-and-staging.md) · [QA/SLA](skills/excel-data-entry-operations-and-qa/references/anomaly-detection-audit-trail-and-sla.md) |
 
 ---
 
@@ -178,11 +189,11 @@ During this project, our sister repository **[`HusamJad2003/powerpoint-agent-ski
 
 | Repo / Server | Focus | How `excel-agent-skills` Complements or Differs |
 | :--- | :--- | :--- |
-| **`excel-agent-skills` (This Repo)** | **23** skills + **4** `.bas` VBA modules + **148** ideas + EN/AR PDFs + live `.xlsx` | Full desktop Company Interface, VBA/UserForms, Arabic RTL, ERP/Odoo/Zoho, MegaStat, Google Sheets, Financial Modeling & MCP guidance (`36` tok `-Lean`) |
-| **`anthropics/skills` (`skills/xlsx`)** | Single official `.xlsx` generation/edit baseline | Great minimal baseline; our library adds 22 specialist domains, VBA & interactive UI shells |
-| **`anthropics/financial-services`** | Institutional IB/PE modeling & audit (`xlsx-author`, `audit-xls`) | Direct inspiration for closing Gaps **#22** & **#23**; paired here with Arabic/RTL & SMB ERP workflows |
-| **`iOfficeAI/OfficeCLI`** | CLI-first `.xlsx` + financial model tooling | Pair with Skill **#23** for path-addressed token-lean workbook execution |
-| **`haris-musa` / `negokaz` / `xlwings` MCP** | Live Excel MCP tool servers | Use Skill **#23** to pick, wire & safety-guard live MCP servers against prompt injection |
+| **`excel-agent-skills` (This Repo, `v1.2`)** | **25** skills + **4** `.bas` VBA modules + **148** ideas + EN/AR PDFs + live `.xlsx` | Full desktop Company Interface, Corporate Accounting/GL, Data Entry Ops, VBA/UserForms, Arabic RTL, ERP/Odoo/Zoho, MegaStat, Google Sheets, Financial Modeling, MCP & 10-Dim Discovery Gate (`36` tok `-Lean`) |
+| **`anthropics/skills` (`skills/xlsx`)** | Single official `.xlsx` generation/edit baseline | Great minimal baseline; our library adds 24 specialist domains, VBA & interactive UI shells |
+| **`anthropics/financial-services`** | Institutional IB/PE modeling & audit (`xlsx-author`, `audit-xls`) | Direct inspiration for `#22` & `#23`; paired here with full GL/TB, Data Entry Ops & Arabic/RTL ERP workflows |
+| **`iOfficeAI/OfficeCLI`** | CLI-first `.xlsx` + financial model tooling | Pair with Skill `#23` for path-addressed token-lean workbook execution |
+| **`haris-musa` / `negokaz` / `xlwings` MCP** | Live Excel MCP tool servers | Use Skill `#23` to pick, wire & safety-guard live MCP servers against prompt injection |
 
 > Full objective breakdown: **[`docs/guides/ECOSYSTEM_COMPARISON.md`](docs/guides/ECOSYSTEM_COMPARISON.md)**.
 
@@ -201,10 +212,10 @@ cd excel-agent-skills
 # Preview without making changes (Dry-Run)
 .\scripts\install-skills.ps1 -DryRun
 
-# Full install: all 23 ultra-lean skills (917 startup est. tokens) + mandatory EN Guide PDF
+# Full install: all 25 ultra-lean skills (993 startup est. tokens) + mandatory EN Guide PDF
 .\scripts\install-skills.ps1 -Force
 
-# -Lean install: ONLY orchestrator at top level (36 startup tokens; 22 specialists nested!)
+# -Lean install: ONLY orchestrator at top level (36 startup tokens; 24 specialists nested!)
 .\scripts\install-skills.ps1 -Lean -Force
 
 # Other AI IDEs / CLIs
@@ -217,7 +228,7 @@ cd excel-agent-skills
 ```bash
 chmod +x ./scripts/install-skills.sh
 ./scripts/install-skills.sh --dry-run
-./scripts/install-skills.sh --force               # Full 23 skills (917 startup tokens)
+./scripts/install-skills.sh --force               # Full 25 skills (993 startup tokens)
 ./scripts/install-skills.sh --lean --force        # Orchestrator only (36 startup tokens)
 ./scripts/install-skills.sh --target "${HOME}/.claude/skills" --force
 ./scripts/install-skills.sh --target "${HOME}/.codex/skills" --lean --force

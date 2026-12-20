@@ -1,6 +1,6 @@
 # Global Locale, Script, RTL & Formula Separator Matrix
 
-Technical reference for executing all **23 Excel Agent Skills** reliably across English, Arabic, European, CJK, Indic, and bilingual workbooks on Windows, macOS, Excel for Web, Mobile, and Google Sheets.
+Technical reference for executing all **25 Excel Agent Skills** reliably across English, Arabic, European, CJK, Indic, and bilingual workbooks on Windows, macOS, Excel for Web, Mobile, and Google Sheets.
 
 ---
 

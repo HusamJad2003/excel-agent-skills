@@ -8,7 +8,7 @@ Comprehensive synthesis of **`16,741` unique pure Excel YouTube videos** (`13,35
 
 ## 1. Corpus Growth & Top Channels (`16,741` Pure Excel Videos)
 
-| Metric | Prior Pure Excel (`v1.0`) | **Upgraded Pure Excel (`v7.2`)** | Delta |
+| Metric | Prior Pure Excel (`v1.0`) | **Upgraded Pure Excel (`v1.1`)** | Delta |
 | :--- | ---: | ---: | ---: |
 | **Unique Pure Excel Videos** | `11,153` | **`16,741`** | **`+5,588`** |
 | **English / Arabic Split** | `8,482` EN / `2,671` AR | **`13,357` EN / `3,384` AR** | `+4,875` EN / `+713` AR |

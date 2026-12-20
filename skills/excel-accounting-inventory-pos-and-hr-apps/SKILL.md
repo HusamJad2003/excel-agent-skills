@@ -22,3 +22,4 @@ Business workbook blueprints from **1,001 Accounting videos**, **120 local MP4s*
 ## Full Reference
 - [accounting-statements-bank-vat.md](./references/accounting-statements-bank-vat.md) — COA, journal, TB, IS/BS/CF, bank recon, VAT/E-Invoice & close checklist.
 - [inventory-pos-payroll-cmms-apps.md](./references/inventory-pos-payroll-cmms-apps.md) — Stock, FIFO/WAC, FEFO expiry, POS, payroll/HR & CMMS blueprints.
+- **Full Corporate GL / TB / Tax:** See [`excel-corporate-accounting-and-gl`](../excel-corporate-accounting-and-gl/SKILL.md) for 3-stage Trial Balance, AR/AP aging, Fixed Assets, ZATCA/ETA/EU VAT & EOSB accruals.
