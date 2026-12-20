@@ -125,6 +125,7 @@ Our sister repository **[`HusamJad2003/powerpoint-agent-skills`](https://github.
 | :--- | :--- |
 | **[Mandatory EN Guide PDF (`REQUIRED`)](docs/Excel_Agent_Skills_Complete_Guide_EN.pdf)** | `14`p illustrated `v1.3` manual (`3.68 MB`, `77` links, `13` bookmarks) |
 | **[Arabic RTL Companion Guide PDF](docs/Excel_Skills_Guide_AR.pdf)** | `8`p native RTL shaped Arabic `v1.3` guide (`2.57 MB`, `49` links, `8` bookmarks) |
+| **[Research Catalogs & URL Lists (`22,742` Union)](data/research_catalogs/README.md)** | Full CSV catalogs, plain YouTube URL lists, NotebookLM `.docx` & analysis reports |
 | **[Company Interface UI Blueprint](docs/guides/COMPANY_INTERFACE_UI_BLUEPRINT.md)** | 3-zone LTR/RTL shell wireframes, RBAC, palettes, No-VBA vs VBA toggle |
 | **[Excel Ideas Encyclopedia (`148` Entries)](docs/guides/EXCEL_IDEAS_ENCYCLOPEDIA.md)** | Curated `EX-001`–`EX-148` catalog mapped across skills |
 | **[Skills Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | 5-domain Mermaid diagram, workflows & decision table |
