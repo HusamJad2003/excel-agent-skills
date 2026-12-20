@@ -6,8 +6,8 @@
 
 [![28 Excel Skills](https://img.shields.io/badge/Excel%20Skills-28%20(1%20Orchestrator%20%2B%2027)-185C37?style=flat-square)](#what-is-new-in-excel-v13)
 [![Release v1.3](https://img.shields.io/badge/Release-v1.3%20Standalone-059669?style=flat-square)](#what-is-new-in-excel-v13)
-[![Mandatory EN Guide PDF](https://img.shields.io/badge/Mandatory%20EN%20PDF-14p%20v1.3%20(3.68%20MB)-059669?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
-[![Arabic RTL Guide PDF](https://img.shields.io/badge/Arabic%20RTL%20PDF-8p%20v1.3%20(2.57%20MB)-0F766E?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
+[![Mandatory EN Guide PDF](https://img.shields.io/badge/Mandatory%20EN%20PDF-14p%20v1.6%20(3.69%20MB)-059669?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
+[![Arabic RTL Guide PDF](https://img.shields.io/badge/Arabic%20RTL%20PDF-8p%20v1.6%20(2.57%20MB)-0F766E?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
 [![22,742 Videos + 120 MP4s](https://img.shields.io/badge/Distilled%20From-22%2C742%20Videos%20(16.7K%20Excel)-2563EB?style=flat-square)](#origin--evidence-base-17160-videos--120-local-mp4s)
 [![4 VBA Modules](https://img.shields.io/badge/VBA%20Modules-4%20ASCII%2FChrW%20.bas%20Files-BE123C?style=flat-square)](#reusable-vba-template-modules-templatesvba_modules)
 [![Startup Tokens](https://img.shields.io/badge/Startup%20Tokens-1%2C114%20tok%20%7C%20-Lean%3A%2036-16A34A?style=flat-square)](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)
@@ -27,6 +27,8 @@
 - **[`excel-ai-copilot-python-and-openpyxl`](skills/excel-ai-copilot-python-and-openpyxl/SKILL.md):** Added open-source engine selector (**`Univer`**, **`SheetJS`**, **`ExcelJS`**, **`openpyxl`**, **`XlsxWriter`**, **`xlwings`**, **`gspread`**, **`ClosedXML`**).
 - **[`excel-data-entry-operations-and-qa`](skills/excel-data-entry-operations-and-qa/SKILL.md):** Added human error-rate research (`0.5%–4%` single entry, `~0.8%` visual-check failure, **`<=0.01%` DDE**) + 3-check Batch Gate.
 - **[`excel-spreadsheet-design-and-themes`](skills/excel-spreadsheet-design-and-themes/SKILL.md)** & **[`excel-corporate-accounting-and-gl`](skills/excel-corporate-accounting-and-gl/SKILL.md):** Added 7-layer **FAST/ICAEW** tab-color taxonomy, period-lock date guard, `Dr=Cr` close gate & 4 sub-ledger tie-outs.
+- **Production Google Sheets + Apps Script Starter ([`templates/google_sheets_apps_script/Code.gs`](templates/google_sheets_apps_script/Code.gs)):** Dual-platform counterpart to our `.xlsm` wholesale cash-control template — `LockService`, blind shift counting, bank-transfer separation, static timestamps, period locking, Drive PDF export, idempotent daily digest & fail-closed `doPost` endpoint (`node vm.Script` syntax-verified!).
+- **Both `v1.6` PDFs & overview diagrams rebuilt:** [`Excel_Agent_Skills_Complete_Guide_EN.pdf`](docs/Excel_Agent_Skills_Complete_Guide_EN.pdf) (`14p`, `3.69 MB`, `77` links), [`Excel_Skills_Guide_AR.pdf`](docs/Excel_Skills_Guide_AR.pdf) (`8p`, `2.57 MB`, `49` links), [`architecture_5_domains.png`](docs/assets/overview/architecture_5_domains.png), and [`token_budget_breakdown.png`](docs/assets/overview/token_budget_breakdown.png).
 - **Zero Startup Token Growth:** All 28 YAML headers remain flat at **`1,114` est. tokens** (`-Lean`: **`36`**)!
 
 ## What Was Added in Excel `v1.5` (Top-500 Video Chapter Mining Across `22,742` Videos!)
@@ -72,9 +74,9 @@
 
 ## Mandatory English & Arabic RTL Guide PDFs
 
-> **REQUIRED CORE DELIVERABLE:** **[`docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`](docs/Excel_Agent_Skills_Complete_Guide_EN.pdf)** (**`14`-page Excel `v1.3` Light Editorial Edition**, `3.68 MB`, `13` TOC bookmarks, `77` clickable links) is a **mandatory companion manual** installed beside these **28 skills** — covering the 5-domain architecture, 28-skill token budget chart, `#26/#27/#28` Color/Typography/Alerts spotlight, 10-Dim Discovery Gate, Native `/swarm`, wireframe, 4 VBA `.bas` modules, **all 8 live renders of the 13-tab `Excel_Advanced_Pro_Mastery_System.xlsx`**, 7-tab App-Shell showcase, `16,741` pure-Excel corpus, ecosystem comparison & install.
+> **REQUIRED CORE DELIVERABLE:** **[`docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`](docs/Excel_Agent_Skills_Complete_Guide_EN.pdf)** (**`14`-page Excel `v1.6` Light Editorial Edition**, `3.69 MB`, `13` TOC bookmarks, `77` clickable links) is a **mandatory companion manual** installed beside these **28 skills** — covering the 5-domain architecture, 28-skill token budget chart, `#26/#27/#28` spotlight, **5,417 mined chapters**, **Panko/EuSpRIG/ICAEW/FAST**, **2026 Google Sheets `20M` quotas & `Code.gs`**, 10-Dim Discovery Gate, Native `/swarm`, wireframe, 4 VBA `.bas` modules, **all 8 live renders of the 13-tab `Excel_Advanced_Pro_Mastery_System.xlsx`**, 7-tab App-Shell showcase, `16,741` pure-Excel corpus, ecosystem comparison & install.
 >
-> - **Arabic RTL Companion Guide:** **[`docs/Excel_Skills_Guide_AR.pdf`](docs/Excel_Skills_Guide_AR.pdf)** (**`8`-page Excel `v1.3` Native RTL Edition**, `2.57 MB`, `8` Arabic TOC bookmarks, `49` clickable links) — built via Chromium `dir="rtl"` + `Segoe UI` so Arabic shaping and BiDi are 100% native and connected.
+> - **Arabic RTL Companion Guide:** **[`docs/Excel_Skills_Guide_AR.pdf`](docs/Excel_Skills_Guide_AR.pdf)** (**`8`-page Excel `v1.6` Native RTL Edition**, `2.57 MB`, `8` Arabic TOC bookmarks, `49` clickable links) — built via Chromium `dir="rtl"` + `Segoe UI` so Arabic shaping and BiDi are 100% native and connected.
 > - **Automatic enforcement:** Both [`scripts/install-skills.ps1`](scripts/install-skills.ps1) and [`scripts/install-skills.sh`](scripts/install-skills.sh) automatically copy `Excel_Agent_Skills_Complete_Guide_EN.pdf` beside installed skill folders, validate `%PDF-` header + size `>10 KB`, and fail loudly if missing or corrupted.
 > - **Direct HTTPS fallback:** [`https://raw.githubusercontent.com/HusamJad2003/excel-agent-skills/main/docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`](https://raw.githubusercontent.com/HusamJad2003/excel-agent-skills/main/docs/Excel_Agent_Skills_Complete_Guide_EN.pdf)
 > - **Agent policy file:** See [`AGENTS.md`](AGENTS.md) (`284` est. tokens — `<350` target).
