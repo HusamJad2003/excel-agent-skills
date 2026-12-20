@@ -64,3 +64,61 @@ Save once via `Page Layout > Colors > Customize Colors > Save Current Theme (.th
 - `dk1` `#0F172A` · `lt1` `#FFFFFF` · `dk2` `#1E293B` · `lt2` `#F1F5F9`
 - `accent1` `#0F766E` · `accent2` `#1D4ED8` · `accent3` `#D97706` · `accent4` `#475569` · `accent5` `#0D9488` · `accent6` `#B91C1C`
 - `hlink` `#1D4ED8` · `folHlink` `#64748B`
+
+### Copy-Ready `xl/theme/theme1.xml` Color Scheme Fragment
+Replace `<a:clrScheme ...>...</a:clrScheme>` inside any `.xlsx`/`.xlsm` zip (`xl/theme/theme1.xml`) to rebrand an entire corporate template instantly:
+```xml
+<a:clrScheme name="ExecutiveEmerald">
+  <a:dk1><a:srgbClr val="0F172A"/></a:dk1>
+  <a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
+  <a:dk2><a:srgbClr val="1E293B"/></a:dk2>
+  <a:lt2><a:srgbClr val="F1F5F9"/></a:lt2>
+  <a:accent1><a:srgbClr val="0F766E"/></a:accent1>
+  <a:accent2><a:srgbClr val="1D4ED8"/></a:accent2>
+  <a:accent3><a:srgbClr val="D97706"/></a:accent3>
+  <a:accent4><a:srgbClr val="475569"/></a:accent4>
+  <a:accent5><a:srgbClr val="0D9488"/></a:accent5>
+  <a:accent6><a:srgbClr val="B91C1C"/></a:accent6>
+  <a:hlink><a:srgbClr val="1D4ED8"/></a:hlink>
+  <a:folHlink><a:srgbClr val="64748B"/></a:folHlink>
+</a:clrScheme>
+```
+*(After swapping XML, keep `fontScheme` paired cleanly with `Segoe UI` / `Arial` for zero Arabic RTL fallback breakage!)*
+
+---
+
+## 6. Pure-Excel WCAG 2.2 Contrast Ratio Calculator Formula
+
+Audit ANY foreground/background HEX pair directly inside Excel (**no Python or web tool required!**). With foreground hex in `A2` (e.g. `#FFFFFF`) and background hex in `B2` (e.g. `#0F766E`), paste this formula in `C2`:
+```excel
+=LET(
+  fg, SUBSTITUTE(TRIM(A2),"#",""),
+  bg, SUBSTITUTE(TRIM(B2),"#",""),
+  lum, LAMBDA(h,
+    LET(
+      r, HEX2DEC(MID(h,1,2))/255,
+      g, HEX2DEC(MID(h,3,2))/255,
+      b, HEX2DEC(MID(h,5,2))/255,
+      lin, LAMBDA(c, IF(c<=0.03928, c/12.92, ((c+0.055)/1.055)^2.4)),
+      0.2126*lin(r) + 0.7152*lin(g) + 0.0722*lin(b)
+    )
+  ),
+  l1, MAX(lum(fg), lum(bg)),
+  l2, MIN(lum(fg), lum(bg)),
+  ROUND((l1 + 0.05) / (l2 + 0.05), 2)
+)
+```
+Pass/Fail badge in `D2`: `=IF(C2>=7,"AAA (≥7:1)",IF(C2>=4.5,"AA Pass (≥4.5:1)",IF(C2>=3,"AA Large Only","FAIL — Fix!")))`
+
+---
+
+## 7. Multi-Series Colorblind-Safe Sets (Beyond Single Palette)
+
+| Chart Type | Safe Series Sequence (Ordered High → Low Luminance Contrast) |
+| :--- | :--- |
+| **3-Channel Sales (Cash / Bank / Credit)** | `#185C37` (Emerald) · `#0284C7` (Sky Blue) · `#D97706` (Amber) |
+| **Actual vs Budget vs Prior Year** | `#0F172A` (Actual Bold) · `#0284C7` (Budget) · `#94A3B8` (Prior Year Muted) |
+| **Variance Waterfall (Start / Up / Down / End)** | `#334155` (Total) · `#009E73` (Favorable) · `#D55E00` (Unfavorable) · `#0F172A` (Net) |
+| **5-Category Stacked Bar** | `#0072B2` · `#009E73` · `#E69F00` · `#CC79A7` · `#64748B` |
+
+*(Never pair pure red `#FF0000` with pure green `#00FF00` — indistinguishable to `~8%` of male viewers with deuteranopia/protanopia!)*

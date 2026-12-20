@@ -108,3 +108,31 @@ When ERP/accounting exports leave blank cells beneath category labels after unme
   - **Before** typing or pasting digits: Select the column -> **`Home > Number Format > Text`** (or type a leading apostrophe `'10234567890123`). Once Excel stores a 16+ digit ID as a number, digits after the 15th are **permanently zeroed out** (`...000`)!
 - **Safe Mobile Workflow:** Tap sheet tab -> **`Color`** to organize -> **`Duplicate`** before testing formulas; apply Header Fill + `Center`/`Middle` alignment.
 - **iPad Review Board:** Use `Insert > Shapes` for crisp KPI callouts (`Center` + `Middle` aligned) and `Draw` tab for Apple Pencil markups.
+
+---
+
+## 6. Video-Mined 10-Step Fast Data Triage & Self-Expanding Dropdowns (`v1.5`)
+
+*Distilled from TrumpExcel [`e0TfIbZXPeA`](https://www.youtube.com/watch?v=e0TfIbZXPeA) (`1.93M` views, 10 chapters) & Leila Gharani [`FRiFfKb_B_A`](https://www.youtube.com/watch?v=FRiFfKb_B_A) (`1.11M` views, 13 chapters).*
+
+### 6.1 The 10-Step Non-Power-Query Cleaning Triage (Quick Ad-Hoc Files)
+When cleaning a one-off `<10K`-row export directly in-grid (always keep a **`Raw_Backup`** tab untouched first!):
+1. **Extra Spaces & Non-Printing Chars:** `=TRIM(CLEAN(SUBSTITUTE(A2, CHAR(160), " ")))` *(handles web-copied NBSP `CHAR(160)` that `TRIM()` alone ignores!)*.
+2. **Select & Remove Blank Rows:** `F5 > Special > Blanks` → fill down (`=A2` + `Ctrl+Enter`) OR delete entire rows safely.
+3. **Numbers Stored as Text:** Multiply by `1` (`Paste Special > Multiply` from a `1` cell) or `VALUE()` / `Text to Columns > Finish`.
+4. **Remove Duplicates:** `Data > Remove Duplicates` (check composite key columns, e.g. `InvoiceNo + Date`!).
+5. **Quarantine Errors:** `F5 > Special > Formulas > Errors` → highlight pale red `#FEE2E2` before fixing root causes (never blindly mask with `IFERROR(...,0)`!).
+6. **Consistent Case:** `PROPER()` / `UPPER()` / `LOWER()` (then `Paste Values`).
+7. **Split Combined Strings:** `Text to Columns` (legacy) or `=TEXTSPLIT(A2, ",")` (M365).
+8. **Spell Check (`F7`)** on description/category master lists before PivotTables.
+9. **Clear Inherited Slop Formatting:** `Home > Clear > Clear Formats` before converting to `Ctrl+T` Table.
+10. **Targeted Find & Replace (`Ctrl+H`)** — e.g., replace `"N/A"`, `"--"`, and trailing commas cleanly!
+
+### 6.2 Self-Expanding Data Validation Dropdowns (`Ctrl+T` + `INDIRECT` Trap!)
+- **Problem:** A range dropdown like `=Lists!$A$2:$A$10` **stops updating** when clerks add item #11 below row 10!
+- **Trap:** Typing `=tbl_Categories[Name]` directly inside `Data Validation > Source` returns *"There's a problem with this formula"*.
+- **Clean Fixes (Pick One):**
+  1. **Universal (Excel 2016–365):** Convert the list to a Table (`Ctrl+T`, named `tbl_Categories`), then set Validation Source to **`=INDIRECT("tbl_Categories[Name]")`** (dynamic, zero VBA, survives row inserts!).
+  2. **Non-Volatile Preferred (`M365` / Excel 2021+):** Create a Defined Name (`Name Manager`) e.g. `rng_Cats = tbl_Categories[Name]`, then point Data Validation to **`=rng_Cats`** (avoids volatile `INDIRECT` recalculation overhead!).
+  3. **Dependent (Cascading) Dropdown:** `=INDIRECT(SUBSTITUTE(A2," ","_"))` referencing named sub-tables, OR M365 `=FILTER(tblItems[Item], tblItems[Category]=A2)` spill helper column + `=$Z$2#`!
+- **UX Polish:** Always configure **Input Message** (short hint) AND **Error Alert > Stop** (or `Information` if custom ad-hoc entries are allowed).

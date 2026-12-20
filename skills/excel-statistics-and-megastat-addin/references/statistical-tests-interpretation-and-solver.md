@@ -128,3 +128,37 @@ Enable via `File > Options > Add-ins > Excel Add-ins > Go... > Solver Add-in` ->
    - **`GRG Nonlinear`:** Smooth nonlinear curves (`x^2`, ratios; may hit local optimum — enable `Multistart`!).
    - **`Evolutionary`:** Non-smooth `IF`/`VLOOKUP`/`MIN`/`MAX` models (slow, heuristic).
 5. Click **`Solve`** -> generate **`Answer Report`** + **`Sensitivity Report`** (shows **Shadow Price** = value of 1 extra unit of a binding resource constraint!).
+
+---
+
+## 6. Video-Mined Forecasting (`FORECAST.ETS`), Solver Decisions & Histogram Bins (`v1.5`)
+
+*Distilled from Leila Gharani's [`dRm5MEoA3OI`](https://www.youtube.com/watch?v=dRm5MEoA3OI) (`1.22M` views, 10 chapters), [`j22tLUQQDh4`](https://www.youtube.com/watch?v=j22tLUQQDh4) (`997K` views, 8 chapters), and [`_nUhGuWkSzE`](https://www.youtube.com/watch?v=_nUhGuWkSzE) (`549K` views, 7 chapters).*
+
+### 6.1 `Goal Seek` vs `Solver` Decision Matrix (`dRm5MEoA3OI`)
+| Feature | `Goal Seek` (`Data > What-If`) | `Solver` Add-in (`Data > Analyze`) |
+| :--- | :--- | :--- |
+| Changing cells | **Exactly `1`** cell | Up to **`200`** variables |
+| Constraints | None | Multiple (`<=`, `>=`, `=`, `int`, `bin`, `dif`) |
+| Goal types | Target exact value only | **Maximize / Minimize / Exact Value** |
+| Best real use | Break-even units, target loan rate | Budget allocation across projects, staffing shifts, product mix |
+- **Pro Solver Rule:** Always **reference constraint cells** (e.g., `$C$10 <= $D$10`), never hardcode `50000` inside the Solver dialog — lets managers tweak assumptions and click `Solve` again cleanly!
+
+### 6.2 Seasonal Time-Series Forecasting (`Forecast Sheet` / `FORECAST.ETS`)
+For monthly/daily revenue with repeating seasonality (Ramadan/Q4 spikes, weekend POS peaks):
+1. Select clean evenly spaced timeline + values → **`Data > Forecast Sheet`** (creates chart + table + Upper/Lower Confidence Bounds automatically!).
+2. Under **`Options`**:
+   - **Seasonality:** leave `Detect automatically` first, or override explicitly (`12` monthly, `7` daily, `4` quarterly).
+   - **Missing Points:** `Interpolation` (default) for gaps vs `Zeros` for closed-store days.
+   - **Duplicate Timestamps:** aggregate via `SUM` or `AVERAGE` *before* forecasting!
+3. Underlying live formulas (Excel 2016+):
+   - Point forecast: `=FORECAST.ETS(target_date, actual_values, timeline, [seasonality], [data_completion], [aggregation])`
+   - Confidence interval (`95%`): `=FORECAST.ETS.CONFINT(target_date, actual_values, timeline, 0.95, ...)`
+   - Sanity-check model fit: `=FORECAST.ETS.STAT(actual_values, timeline, 8)` (returns `SMAPE` error % — lower is better; flag forecasts where `SMAPE > 25%`!).
+
+### 6.3 Clean Histogram Bin Sizing (`_nUhGuWkSzE`)
+- Never trust default auto-bins when outliers distort distributions (e.g., executive salary `$250K` squashing `$2K–$8K` staff bars!).
+- Right-click horizontal axis → **`Format Axis > Axis Options`**:
+  - Set a **human round `Bin width`** (e.g., `$500` or `5 days`) using Freedman–Diaconis / Sturges (`~6–12` clean bins).
+  - Enable **`Overflow bin`** (groups extreme highs into `> $10,000`) and **`Underflow bin`** (`<= $1,000`) so the core distribution reads sharply while preserving 100% of observations!
+  - Set **`Gap Width = 5%`** (histograms touch or near-touch — distinct from categorical bar charts!).

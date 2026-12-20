@@ -127,3 +127,28 @@ Compact Stephen Few executive KPI alternative to gauges:
 3. Click the **Pie** needle series -> **`Angle of first slice = 270°`** -> set `No Fill` on `Before` and `After`, solid `#0F172A` on the `1`-width pointer slice!
 4. Add `=C2` formatted center label inside a `No Fill / No Outline` textbox at the bottom center of the arc!
 *(Alternative crisp needle: XY Scatter arrow using `x = r * COS(PI()*(1 - Pct))`, `y = r * SIN(PI()*(1 - Pct))` for razor-sharp pointer angles!)*
+
+---
+
+## 6. Video-Mined Visual Polish, Rounded Pictogram Bars & Gauge Warnings (`v1.5`)
+
+*Distilled from Leila Gharani's [`8g9DK5noi1s`](https://www.youtube.com/watch?v=8g9DK5noi1s) (`1.33M` views, 14 chapters) & [`DAU0qqh_I-A`](https://www.youtube.com/watch?v=DAU0qqh_I-A) (`1.24M` views), Kevin Stratvert [`eHtZrIb0oWY`](https://www.youtube.com/watch?v=eHtZrIb0oWY) (`1.57M` views, 21 chapters), and MyOnlineTrainingHub [`-uONzlicrnU`](https://www.youtube.com/watch?v=-uONzlicrnU) (Gauge critique).*
+
+### 6.1 Dynamic Rounded Pictogram Bar Chart (`8g9DK5noi1s`)
+1. Build helper table: `Category | Actual | MaxTarget (100%) | IconX (=Actual) | IconY (row index)`.
+2. Insert **Clustered Bar** (`Overlap = 100%`, `Gap Width = 70%`) with `MaxTarget` (`#F1F5F9` track) behind `Actual`.
+3. Draw a **Rounded Rectangle** (`Insert > Shapes`), fill with brand accent `#0F766E`, `No Outline`, **`Ctrl+C`**, select the `Actual` bar series, **`Ctrl+V`** (renders crisp rounded ends!).
+4. Add `IconX / IconY` as an **XY Scatter** series on Secondary Axis (`Max = 100%` locked!), paste an SVG icon onto each point marker so icons ride dynamically with live values!
+5. Put Category/Value data label at **`Inside Base`** (`#FFFFFF` bold) for zero edge clipping.
+
+### 6.2 Five Instant Chart Hygiene Rules (`eHtZrIb0oWY` + `DAU0qqh_I-A`)
+- **NEVER include `Total` rows/columns** inside a chart's source range (doubles the scale and crushes real monthly bars!).
+- Press **`Alt + F1`** for an instant embedded chart; **`F11`** for a standalone Chart Sheet; right-click > **`Save as Template`** to reuse corporate styling in 1 click.
+- Always check **`Categories in reverse order`** on horizontal bar charts (keeps #1 at the top, or mirrors RTL timelines!).
+- **Negative-Bar Rule (empirically verified):** Whenever ANY value `< 0`, set `Axes(xlCategory).TickLabelPosition = xlLow` (`-4134`) so labels sit **below** the lowest bar instead of colliding straight across red bars!
+- **Compact Dashboard Doughnut Rule:** Set `DoughnutHoleSize = 38–50%` (smaller `38–42%` inside compact dashboard cards so white `%` labels never touch ring edges!).
+
+### 6.3 Why You Usually Shouldn't Use Speedometer/Gauge Charts (`-uONzlicrnU`)
+- Gauges waste `3×` more dashboard pixels than a **Bullet Chart** or **Horizontal Target Bar**, cannot compare `5+` KPIs side-by-side, and misrepresent scale when `0` is non-linear.
+- **When to use:** Single hero boardroom slide displaying `1` headline attainment ratio (`87%`).
+- **Executive replacement:** Stacked horizontal **Bullet Chart** (`Poor / Fair / Good` muted gray bands + thin dark target marker + narrow `#0F766E` actual bar) — fits `6–8` KPIs cleanly in the space of `1` speedometer!

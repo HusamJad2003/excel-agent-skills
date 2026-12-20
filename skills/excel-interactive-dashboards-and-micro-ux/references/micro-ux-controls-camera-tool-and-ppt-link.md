@@ -123,3 +123,30 @@ The hidden superpower for placing **different-column-width** tables, mini-scorec
 - Place Hero KPI Cards reading **Right → Left** (primary KPI on the far right!).
 - Mirror horizontal charts/timelines (`Categories in reverse order`), traffic lights, and `← Back` / `Next →` directional arrows (`→` means Back in RTL!).
 - Test bilingual labels (`Q4 2026: +14.2%`) and currency placement (`1,250.00 ر.س` vs `SAR 1,250.00`).
+
+---
+
+## 8. Video-Mined No-VBA Interactive Controls (`v1.5`)
+
+*Distilled from Leila Gharani's [`oSTgFUiRDGI`](https://www.youtube.com/watch?v=oSTgFUiRDGI) (`641K` views, 13 chapters) & Kevin Stratvert's [`qABzZRI4mEY`](https://www.youtube.com/watch?v=qABzZRI4mEY) (`765K` views, 20 chapters).*
+
+### 8.1 Option / Radio Button Chart Switcher (NO VBA!)
+Let executives flip a single chart between **`Revenue` / `Margin` / `Units`** — or **`Top 5` / `Bottom 5` / `All`** — instantaneously:
+1. Enable `Developer` tab → **`Insert > Form Controls > Group Box`** (mandatory whenever you place **2+ independent** radio-button groups on the same sheet — otherwise clicking Group B resets Group A!).
+2. Insert `3` **Option Buttons** inside the Group Box; right-click the first → `Format Control > Control > Cell link = $Z$2` (returns `1`, `2`, or `3` for all buttons in that Group Box!).
+3. Build a clean dynamic prep table (`Prep!B2`) driven by `SWITCH` + `FILTER` + `SORT`:
+   ```excel
+   =LET(
+     col, SWITCH($Z$2, 1, tblSales[Revenue], 2, tblSales[Margin], 3, tblSales[Units]),
+     tbl, HSTACK(tblSales[Region], col),
+     SORT(FILTER(tbl, col<>0, "No data"), 2, -1)
+   )
+   ```
+4. Point the chart at a **Dynamic Named Range** (or fixed padded range hiding `#N/A` via `IF(row="", NA(), row)` so empty rows **never plot as `0` gaps** on line/bar charts!).
+
+### 8.2 Conditional-Visibility Form Inputs (Progressive Form UX)
+Reduce clerk error rates by hiding irrelevant inputs until enabled (`qABzZRI4mEY`):
+- Link an order checkbox (`☑ Include Delivery`) to cell `C8` (`TRUE`/`FALSE`).
+- Use **Conditional Formatting** on the Delivery Fee / Qty cell `D8:E8`: rule `=$C$8=FALSE` → font color = background color (hides inactive prompt cleanly) + **Data Validation (`Custom`)** formula `=$C$8=TRUE` (blocks accidental typing when unchecked!).
+- Display an inline prompt cell `F8`: `=IF($C$8, "Enter qty (min 1):", "")`.
+- *(Always place active action buttons outside the A4/Thermal `Print_Area` or set `PrintObject = False`!)*

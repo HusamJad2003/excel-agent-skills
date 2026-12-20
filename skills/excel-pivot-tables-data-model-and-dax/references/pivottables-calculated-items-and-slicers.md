@@ -96,3 +96,42 @@ Transforms blocky default Excel slicers into sleek, native web-app filter chips!
 | Slicer doesn't show second PivotTable in `Report Connections` | Second Pivot created from a separate cache — copy/paste the first PivotTable and rebuild fields, OR load both into the **Data Model** |
 | Values show `Count` instead of `Sum` | Blank or text cell inside numeric column — rescue text numbers first, then `Value Field Settings > Sum` |
 | Arabic RTL layout reversed | Enable `Page Layout > Sheet Right-to-Left` (mirror Slicer panel to the **right**!) |
+
+---
+
+## 7. Real-World Video-Mined Advanced Pivot Playbooks (`v1.5`)
+
+*Distilled from Leila Gharani's [`yHzT_BUggQk`](https://www.youtube.com/watch?v=yHzT_BUggQk) (`2.37M` views, 13 chapters), [`Yv7QBZXEDDc`](https://www.youtube.com/watch?v=Yv7QBZXEDDc) (`2.00M` views, 12 chapters), and [`Q3YY1Ue9j-k`](https://www.youtube.com/watch?v=Q3YY1Ue9j-k) (`488K` views, 9 chapters).*
+
+### 7.1 `Show Report Filter Pages` (1-Click Per-Branch / Per-Rep Reports)
+1. Place **`Branch`** or **`SalesRep`** in the PivotTable **Filters** area.
+2. Go to **`PivotTable Analyze > Options (dropdown) > Show Report Filter Pages...`**.
+3. Excel clones a separate formatted worksheet per unique item (`Cairo`, `Riyadh`, `Dubai`, ...) in 1 second!
+4. **Pro guard:** Always disable **`PivotTable Options > Layout & Format > Autofit column widths on update`** *before* cloning — otherwise every refresh destroys carefully tuned layouts!
+
+### 7.2 Multi-Sheet Pivot Decision Tree (Never Flatten with `VLOOKUP`!)
+| Scenario | Winning Architecture | Why |
+| :--- | :--- | :--- |
+| Same columns across sheets (`Jan`, `Feb`, `Mar` or `Store_A`, `Store_B`) | **Power Query `Append`** → single Pivot (`Store` tag column added!) | Zero manual copy-paste; new tabs fold in automatically |
+| Different tables with shared keys (`FactSales` + `DimProduct` + `DimStore`) | **Data Model Relationships (Star Schema)** → Power Pivot | Avoids massive `VLOOKUP`/`XLOOKUP` duplication & keeps workbook small |
+
+### 7.3 Disconnected Slicer KPI Switcher (`DAX` Dynamic Metric!)
+Let executives pick **`Revenue` / `Orders` / `Unique Customers`** from a single Slicer pill:
+1. Create a tiny 1-column Table `tbl_Metrics` (`Metric`: `Revenue`, `Orders`, `Unique Customers`) → add to **Data Model** (*do NOT link relationships!*).
+2. Add base measures + switcher measure:
+   ```dax
+   Total Revenue    := SUM(FactSales[Amount])
+   Total Orders     := COUNTROWS(FactSales)
+   Unique Customers := DISTINCTCOUNT(FactSales[CustomerID])
+
+   Selected KPI :=
+   SWITCH(
+     SELECTEDVALUE(tbl_Metrics[Metric], "Revenue"),
+     "Revenue",          [Total Revenue],
+     "Orders",           [Total Orders],
+     "Unique Customers", [Unique Customers],
+     BLANK()
+   )
+   ```
+3. Format dynamically inside `Selected KPI` (or a sibling `KPI Format` measure via `FORMAT(...)` for display cards — keep numeric measure separate for charts!).
+4. *(Legacy Excel 2016 compatibility where `SELECTEDVALUE` is unavailable: `IF(HASONEVALUE(tbl_Metrics[Metric]), VALUES(tbl_Metrics[Metric]), "Revenue")`.)*

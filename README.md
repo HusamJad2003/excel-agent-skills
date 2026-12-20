@@ -16,7 +16,23 @@
 
 ---
 
-## What Is New in Excel `v1.4` (Real-World POS / Print / UI Anti-Defect Guards)
+## What Is New in Excel `v1.5` (Top-500 Video Chapter Mining Across `22,742` Videos!)
+
+*Mined **`5,417` official timestamped chapter headings** from **`500` top EN/AR videos** (`481` with `>=3` chapters, `96.2%`) stratified across **27 specialist skill buckets** — documented transparently in [`docs/research/top-500-video-chapters-synthesis.md`](docs/research/top-500-video-chapters-synthesis.md) (metadata & chapters only; zero third-party captions scraped).*
+
+- **3× Expansion of the 3 Thinnest Skills (every single one of the 28 skills now holds `14.1–30.8 KB` of unabridged references!):**
+  - **`#27` [`excel-typography-fonts-and-cell-styling`](skills/excel-typography-fonts-and-cell-styling/SKILL.md)** (`5.8 KB` → **`16.5 KB`**): `40K`-row Custom Format vs CF benchmark (`tGY70sdpaLc`), `25` copy-ready Custom Formats (`[Color10]`, `▲/▼`, `₪`, `M/K`, zero suppression, conditional alerts), M365 vs Form Control Checkboxes (`Jj1iJSnXEG8`), `SmartAutoFitSheet` VBA + `openpyxl` width/height estimator, BiDi punctuation hygiene.
+  - **`#28` [`excel-alerts-notifications-and-reminders`](skills/excel-alerts-notifications-and-reminders/SKILL.md)** (`6.4 KB` → **`16.1 KB`**): No-VBA one-formula `HYPERLINK("mailto:...")` sender w/ `ENCODEURL` & 255-char caveat (`WBHKxZUYn34`), Power Query **Outlook Exchange** inbound monitoring (`apBglZR9W60`), HTML digest table builder + multi-account sender binding, Teams/Slack/Telegram JSON payloads & idempotency `sys_AlertLog`.
+  - **`#26` [`excel-color-theory-and-palettes`](skills/excel-color-theory-and-palettes/SKILL.md)** (`7.2 KB` → **`14.1 KB`**): Copy-ready 12-slot `theme1.xml`, pure-Excel **WCAG 2.2 Contrast Ratio `LET/LAMBDA` calculator**, CF Test-Grid rule & `8` production CF formulas (`XHT4paRaY4g`, `fVut66RTIWQ`), **`SumColor` anti-pattern warning** (`OrAvtXI8zVw`), and `ApplyCorporateThemeToSheet` VBA switcher.
+- **Tier-2 Video-Mined Playbooks (`+5` Core Specialist Skills Upgraded):**
+  - **`pivot-tables-data-model-and-dax`:** `Show Report Filter Pages`, PQ `Append` vs Star Schema decision tree (`Yv7QBZXEDDc`), and Disconnected Slicer `SWITCH/SELECTEDVALUE` KPI Switcher (`Q3YY1Ue9j-k`).
+  - **`charts-visuals-and-mckinsey-graphics`:** Rounded Pictogram Bar + Scatter-Icon tracker (`8g9DK5noi1s`), Total-row exclusion (`eHtZrIb0oWY`), and Speedometer/Gauge critique vs Bullet Charts (`-uONzlicrnU`).
+  - **`interactive-dashboards-and-micro-ux`:** `Group Box` + Option Button `SWITCH/FILTER/SORT` chart switcher (`oSTgFUiRDGI`) and conditional-visibility form fields (`qABzZRI4mEY`).
+  - **`data-cleaning-and-tables`:** 10-step non-PQ triage checklist (`e0TfIbZXPeA`) + self-expanding `Ctrl+T` dropdowns (`INDIRECT` trap & Defined Name fix, `FRiFfKb_B_A`).
+  - **`statistics-and-megastat-addin`:** `Goal Seek` vs `Solver` matrix (`dRm5MEoA3OI`), seasonal `FORECAST.ETS` + `SMAPE` (`j22tLUQQDh4`), and Histogram bin width + overflow/underflow bins (`_nUhGuWkSzE`).
+- **Zero Startup Token Growth:** All 28 YAML headers stayed flat at **`1,114` est. tokens** (`-Lean`: **`36`**)!
+
+## What Was Added in Excel `v1.4` (Real-World POS / Print / UI Anti-Defect Guards)
 
 *Distilled from live chapter audits of `17` top POS, Dashboard, Inventory & Printing videos (e.g., `Excel For Freelancers` POS `9.3M` `C-jw10s8esw`, Touchscreen POS `1.5M` `1xyvioUP8Ls`, `Deepak EduWorld` Interactive Dashboard `1.1M` `n-y432o5C9o`, `المجلة الثقافية` 1-page Print `1.1M` `ffwSNRrjT_0`, `Chester Tugwell` Labels `565K` `O9IOY7-BKdE`) and verified by fixing every defect in a live 18-sheet wholesale cash-control `.xlsm`:*
 
@@ -54,7 +70,7 @@
 
 ## Origin & Evidence Base (`17,160` Videos + `120` Local MP4s)
 
-This repository distills a verified, zero-duplicate research library into **28 modular `SKILL.md` skills** and **`56` unabridged `references/*.md` runbooks** (`581,266` bytes under `skills/`):
+This repository distills a verified, zero-duplicate research library into **28 modular `SKILL.md` skills** and **`56` unabridged `references/*.md` runbooks** (`621,470` bytes under `skills/`):
 
 - **`12,426` Excel & Google Sheets videos** (`3,017.7` hours) — covering Company UI shells, Macros/VBA/UserForms, Office Scripts, Power Query, Pivot/DAX, Charts, Statistics/MegaStat, Google Sheets, Apps Script, Copilot & Python in Excel.
 - **`4,734` ERP, Odoo, Zoho, Accounting & Data Entry videos** (`1,645.7` hours) — zero overlap across catalogs (**`17,160` unique videos · `4,663.4` total hours · `1,305,020,101` views · `17,031,550` likes · `12,411` EN / `4,749` AR**).
@@ -78,7 +94,7 @@ This repository distills a verified, zero-duplicate research library into **28 m
 | **Startup Discovery (All 28 YAML Headers)** | **`1,114`** | **`1,040`** | **`665`** | `28` headers |
 | **All Active (`fm + body` sum)** | **`12,792`** | — | **`7,461`** | `28` `SKILL.md` |
 | **Avg 1-Skill Active Load** | **`457`** | — | **`266`** | `1` skill |
-| **On-Demand `references/`** *(loaded 1 at a time)* | **`130,599`** | — | **`95,295`** | `56` `.md` files |
+| **On-Demand `references/`** *(loaded 1 at a time)* | **`140,565`** | — | **`102,131`** | `56` `.md` files |
 | **Reusable VBA Templates (`templates/vba_modules/`)** | **`15,265`** | — | **`8,246`** | `4` `.bas` files |
 | **Companion `AGENTS.md`** | **`284`** | — | **`161`** | `1` file |
 
