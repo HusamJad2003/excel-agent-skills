@@ -1,10 +1,10 @@
 ﻿<#
 .SYNOPSIS
-    Install Excel AI Agent Skills (full 25-skill or -Lean single-orchestrator mode)
+    Install Excel AI Agent Skills (full 28-skill or -Lean single-orchestrator mode)
     plus the mandatory English Guide PDF.
 
 .DESCRIPTION
-    Default mode installs all 25 ultra-lean skill folders into TargetDir.
+    Default mode installs all 28 ultra-lean skill folders into TargetDir.
     With -Lean, installs ONLY excel-studio-orchestrator at the top level and nests
     all 24 specialist folders under
     <TargetDir>\excel-studio-orchestrator\specialists\ so the orchestrator can load

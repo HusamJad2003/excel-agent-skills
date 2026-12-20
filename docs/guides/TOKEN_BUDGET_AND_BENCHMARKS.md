@@ -1,4 +1,13 @@
-# Token Budget & Context Benchmarks (`excel-agent-skills` v1.2 — 25 Skills)
+# Token Budget & Context Benchmarks (`excel-agent-skills` v1.3 — 28 Skills)
+
+> **v1.3 Live Measurement (Dec 20, 2026 — adding `#26` Color Theory, `#27` Typography & Cell Styling, `#28` Alerts & Notifications):**
+> `28` `SKILL.md` + `56` `references/*.md` = **`575,009` bytes** · **Startup `-Lean` = `36` est. tok (`34` payload)** · **Startup Full (`FM` incl. `---`) = `1,114` est. tok (`1,040` payload, `words×1.33 = 665`)** · `BODY` = **`11,515`** · Active sum = **`12,629`** (`avg ~451`, `words×1.33 = 7,329`) · On-demand `references/` = **`129,226` est. tok** (`56` files, loaded 1–4 at a time) · `AGENTS.md` = **`284` est. tok**.
+> - `#26 excel-color-theory-and-palettes`: `fm=38`, `body=433`, `active=471`
+> - `#27 excel-typography-fonts-and-cell-styling`: `fm=41`, `body=447`, `active=488`
+> - `#28 excel-alerts-notifications-and-reminders`: `fm=42`, `body=494`, `active=536`
+> - `excel-studio-orchestrator`: `fm=36`, `body=688`, `active=724`
+>
+> *(Table below preserves the v1.2 25-skill baseline per-skill breakdown.)*
 
 Measured directly across every file inside `skills/` (**`25`** `SKILL.md` files and **`50`** `references/*.md` files: **`549,399` bytes total**) plus **`4`** reusable VBA `.bas` template modules inside `templates/vba_modules/` (**`62,624` bytes**).
 

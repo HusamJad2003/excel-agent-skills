@@ -1,6 +1,8 @@
-# 23-Skill Excel Agent Architecture Matrix
+# 28-Skill Excel Agent Architecture Matrix (`v1.3`)
 
-Complete map of all **23 standalone AI Agent Skills** inside **`excel-agent-skills`** — **`1` Master Studio Orchestrator + `22` Granular `excel-*` Specialist Skills** across **5 operational domains** — connecting every spreadsheet, Company UI, VBA/Macro, BI, accounting, financial valuation, ERP migration, Google Sheets, forensic audit/MCP, and AI/Python task to the right workflow.
+Complete map of all **28 standalone AI Agent Skills** inside **`excel-agent-skills`** — **`1` Master Studio Orchestrator + `27` Granular `excel-*` Specialist Skills** across **5 operational domains** (`D1=7` incl. `#26 Color Theory & Palettes` and `#27 Typography, Fonts & Cell Styling`; `D2=5` incl. `#28 Alerts, Notifications & Reminders`; `D3=4`; `D4=3`; `D5=8` incl. `#24 Corporate Accounting & GL` and `#25 Data Entry Operations & QA`).
+
+*(Note: detailed section tables below reflect the v1.0 baseline — see `skills/*/SKILL.md` for all 28 current skills.)*
 
 > **Universal Protocol:** Every skill follows [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md): **works natively in any human language** (LTR / RTL / CJK / Indic / BiDi), runs a **mandatory 2-round max interactive discovery interview** before building (with a fast-track *"use recommended defaults"* option), and enforces an **Anti-AI-Slop Craft & Verification Gate**.
 

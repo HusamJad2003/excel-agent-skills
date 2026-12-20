@@ -1,9 +1,9 @@
-# AGENTS.md — excel-agent-skills (v1.2)
+# AGENTS.md — excel-agent-skills (v1.3)
 
 Standalone rules for AI agents (`Antigravity`, `Claude Code`, `Codex`, `Cursor`, `GitHub Copilot`).
 
 ## Mandatory PDF Deliverable
-- `docs/Excel_Agent_Skills_Complete_Guide_EN.pdf` is **REQUIRED** beside installed folders for these **25 skills** (`1` + `24`).
+- `docs/Excel_Agent_Skills_Complete_Guide_EN.pdf` is **REQUIRED** beside installed folders for these **28 skills** (`1` + `27`).
 - Missing? Fetch: `https://raw.githubusercontent.com/HusamJad2003/excel-agent-skills/main/docs/Excel_Agent_Skills_Complete_Guide_EN.pdf` (`%PDF-`, `>10 KB`). Enforced by `scripts/install-skills.ps1`/`.sh`.
 
 ## Hard Pre-Build Gate & Rules

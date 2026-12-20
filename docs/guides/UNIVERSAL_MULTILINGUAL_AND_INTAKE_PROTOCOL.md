@@ -1,6 +1,6 @@
 # Universal Multilingual, Interactive Intake & Craft Protocol
 
-Engineering specification governing all **25 AI Agent Skills** in **`excel-agent-skills` (`v1.2`)** (`1` Master Studio Orchestrator + `24` Granular `excel-*` Specialist Skills).
+Engineering specification governing all **28 AI Agent Skills** in **`excel-agent-skills` (`v1.3`)** (`1` Master Studio Orchestrator + `27` Granular `excel-*` Specialist Skills).
 
 This protocol guarantees three non-negotiable standards across every workbook, Company Interface app shell, VBA macro, UserForm, Office Script, Power Query M pipeline, statistical analysis, dashboard, ERP migration CSV, Google Sheet, and `openpyxl` build:
 

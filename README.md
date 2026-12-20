@@ -1,22 +1,29 @@
-# Excel Agent Skills (`v1.2`) — 25 Standalone AI Skills for Company Interfaces, Corporate Accounting/GL, Data Entry Ops, VBA Macros, Power Query, Modeling, ERP & Google Sheets
+# Excel Agent Skills (`v1.3`) — 28 Standalone AI Skills for Company Interfaces, Color/Typography, Alerts, Accounting/GL, Data Entry Ops, Macros, Power Query, BI, ERP & Google Sheets
 
-**An open-source, standalone pure-English library of 25 Excel, Spreadsheet & Automation AI Agent Skills (`1` Master Studio Orchestrator + `24` Granular Specialist Skills) across 5 domains** — distilled from **`17,160` unique YouTube videos (`4,663.4` hours · `1.31B` views)** and **`120` local training MP4s (`2.84 GB`)**, backed by **`148` curated practical ideas (`EX-001`–`EX-148`)**, **`4` copy-ready VBA `.bas` template modules**, a **live Excel-verified 7-tab Company Interface `.xlsx`**, and **both illustrated English & Arabic RTL PDF guides**.
+**An open-source, standalone pure-English library of 28 Excel, Spreadsheet & Automation AI Agent Skills (`1` Master Studio Orchestrator + `27` Granular Specialist Skills) across 5 domains** — distilled from **`17,160` unique YouTube videos (`4,663.4` hours · `1.31B` views)** (expanded to **`16,741` pure Excel videos / `22,742` unique union** in `v1.1`!) and **`120` local training MP4s (`2.84 GB`)**, backed by **`148` curated practical ideas (`EX-001`–`EX-148`)**, **`4` copy-ready VBA `.bas` template modules**, **2 live Excel-verified workbooks** (`7`-tab App Shell + `13`-tab Advanced Pro Mastery System with `0` errors), and **illustrated English & Arabic RTL PDF guides**.
 
-> **Engineered for Antigravity, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, and any `SKILL.md`-compatible agent** — enforces a **STOP-and-Ask 10-Dimension Company Discovery Hard Gate** before building any workbook, runs a **Native `/swarm` 6-role team** (plus Mode B sequential fallback), **works natively in any language worldwide (LTR · RTL · CJK · BiDi)**, and keeps idle startup across all 25 skills to **`993` est. tokens** (`927` YAML-payload-only) — or just **`36` tokens (`34` payload-only)** with `-Lean`!
+> **Engineered for Antigravity, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, and any `SKILL.md`-compatible agent** — enforces a **STOP-and-Ask 10-Dimension Company Discovery Hard Gate** before building any workbook, runs a **Native `/swarm` 6-role team** (plus Mode B sequential fallback), **works natively in any language worldwide (LTR · RTL · CJK · BiDi)**, and keeps idle startup across all 28 skills to **`1,114` est. tokens** (`1,040` YAML-payload-only) — or just **`36` tokens (`34` payload-only)** with `-Lean`!
 
-[![25 Excel Skills](https://img.shields.io/badge/Excel%20Skills-25%20(1%20Orchestrator%20%2B%2024)-185C37?style=flat-square)](#complete-25-excel-skills-catalog)
-[![Release v1.2](https://img.shields.io/badge/Release-v1.2%20Standalone-059669?style=flat-square)](#what-is-new-in-excel-v12)
+[![28 Excel Skills](https://img.shields.io/badge/Excel%20Skills-28%20(1%20Orchestrator%20%2B%2027)-185C37?style=flat-square)](#what-is-new-in-excel-v13)
+[![Release v1.3](https://img.shields.io/badge/Release-v1.3%20Standalone-059669?style=flat-square)](#what-is-new-in-excel-v13)
 [![Mandatory EN Guide PDF](https://img.shields.io/badge/Mandatory%20EN%20PDF-14p%20Illustrated%20(2.81%20MB)-059669?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
 [![Arabic RTL Guide PDF](https://img.shields.io/badge/Arabic%20RTL%20PDF-8p%20Native%20Shaping%20(2.66%20MB)-0F766E?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
 [![17,160 Videos + 120 MP4s](https://img.shields.io/badge/Distilled%20From-17%2C160%20Videos%20%C2%B7%20120%20MP4s-2563EB?style=flat-square)](#origin--evidence-base-17160-videos--120-local-mp4s)
 [![4 VBA Modules](https://img.shields.io/badge/VBA%20Modules-4%20ASCII%2FChrW%20.bas%20Files-BE123C?style=flat-square)](#reusable-vba-template-modules-templatesvba_modules)
-[![Startup Tokens](https://img.shields.io/badge/Startup%20Tokens-993%20tok%20%7C%20-Lean%3A%2036-16A34A?style=flat-square)](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)
+[![Startup Tokens](https://img.shields.io/badge/Startup%20Tokens-1%2C114%20tok%20%7C%20-Lean%3A%2036-16A34A?style=flat-square)](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)
 [![Native /swarm 6-Role](https://img.shields.io/badge/Swarm-6--Role%20Native%20%2F%20Sequential-4F46E5?style=flat-square)](docs/guides/PORTABLE_SWARM_PROTOCOL.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
 ---
 
-## What Is New in Excel `v1.2`
+## What Is New in Excel `v1.3` (`+3` Skills → **28 Total / 56 Refs**)
+
+- **`#26` [`excel-color-theory-and-palettes`](skills/excel-color-theory-and-palettes/SKILL.md)** — `60-30-10` spreadsheet balance, **10 ready-to-use industry HEX palettes**, WCAG 2.2 AA/AAA contrast pairs, Okabe–Ito colorblind-safe chart series, institutional finance color code, 12-slot `theme1.xml`, pastel heatmaps/Data Bars, print-safe grayscale inks & VBA `HexToRgbLong`.
+- **`#27` [`excel-typography-fonts-and-cell-styling`](skills/excel-typography-fonts-and-cell-styling/SKILL.md)** — Cross-platform LTR/Arabic RTL/CJK/Indic font pairings, modular pt type scale, `###`-free width & row-height formulas, border restraint (no `All Borders`), 6 reusable custom Cell Styles & master 4-section Custom Number Format grammar.
+- **`#28` [`excel-alerts-notifications-and-reminders`](skills/excel-alerts-notifications-and-reminders/SKILL.md)** — No-VBA Notification Bell `🔔 (N)` & `Alerts` priority queue (overdue AR/AP, low stock, `30/15/7/EXPIRED` docs, unbalanced journals, `HYPERLINK` jumps), non-blocking UserForm `ShowAlertToast` + `OnTime` cleanup, draft-first **Outlook COM** daily digest & zero-hardcoded-token `Teams`/`Slack`/`Telegram`/WhatsApp webhook bridge.
+- *(Previous `v1.2` PDFs & overview PNGs cover the core 25 skills; live `v1.3` counts are documented in [`TOKEN_BUDGET_AND_BENCHMARKS.md`](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md) & [`SKILLS_ARCHITECTURE_MATRIX.md`](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md).)*
+
+## What Was Added in Excel `v1.2`
 
 - **25 Standalone Skills (`+2` dedicated operational skills, Domain 5 = `8` skills):**
   - **`#24` [`excel-corporate-accounting-and-gl`](skills/excel-corporate-accounting-and-gl/SKILL.md)** — Full Chart of Accounts (`1xxx–5xxx`), Double-Entry GL, Trial Balance (Unadjusted/Adjusted/Post-Closing), P&L, Balance Sheet (`A=L+E`), Indirect Cash Flow, Month-End Close, VAT/e-invoicing (`ZATCA`/`ETA`/`EU`), AR/AP Aging, Bank Recon, Fixed Assets (`SLN`/`DDB`/`SYD`), Payroll & End-of-Service Benefit (`EOSB`).
@@ -60,10 +67,10 @@ This repository distills a verified, zero-duplicate research library into **25 m
 | Layer / Scenario | `chars/4` (incl. `---`) | YAML-payload-only | `words×1.33` | Files |
 | :--- | ---: | ---: | ---: | ---: |
 | **Startup (`-Lean` Orchestrator Only)** | **`36`** | **`34`** | **`23`** | `1` header |
-| **Startup Discovery (All 25 YAML Headers)** | **`993`** | **`927`** | **`592`** | `25` headers |
-| **All Active (`fm + body` sum)** | **`11,097`** | **`11,079`** | **`6,417`** | `25` `SKILL.md` |
-| **Avg 1-Skill Active Load** | **`444`** | **`443`** | **`257`** | `1` skill |
-| **On-Demand `references/`** *(loaded 1 at a time)* | **`124,392`** | — | **`90,283`** | `50` `.md` files |
+| **Startup Discovery (All 28 YAML Headers)** | **`1,114`** | **`1,040`** | **`665`** | `28` headers |
+| **All Active (`fm + body` sum)** | **`12,629`** | — | **`7,329`** | `28` `SKILL.md` |
+| **Avg 1-Skill Active Load** | **`451`** | — | **`262`** | `1` skill |
+| **On-Demand `references/`** *(loaded 1 at a time)* | **`129,226`** | — | — | `56` `.md` files |
 | **Reusable VBA Templates (`templates/vba_modules/`)** | **`15,265`** | — | **`8,246`** | `4` `.bas` files |
 | **Companion `AGENTS.md`** | **`284`** | — | **`161`** | `1` file |
 
