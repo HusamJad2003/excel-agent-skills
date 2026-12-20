@@ -245,3 +245,22 @@ def recalc_audit_and_export_pdf(xlsx_path: str, pdf_path: str) -> list[str]:
 4. [ ] Dynamic formulas use `_xlfn.` where required (or classic `INDEX/MATCH` + `SUMIFS` for universal openability).
 5. [ ] Arabic/RTL tabs display sidebar on the **right**, connected shaping, and clean `A4` 1-page PDF print layout inspected as PNG.
 6. [ ] Zero orphaned `EXCEL.EXE` processes left running.
+
+---
+
+## 7. Open-Source Spreadsheet Engine Selection Matrix (`v1.6` Verified Ecosystem)
+
+Pick the **exact right engine** instead of forcing `openpyxl` onto every stack — see [`docs/research/excel-gsheets-studies-and-oss-projects.md`](../../../docs/research/excel-gsheets-studies-and-oss-projects.md):
+
+| Stack / Goal | Winning Library / Repo | Strengths | Watch-Out |
+| :--- | :--- | :--- | :--- |
+| **Python: Read/Edit Styled `.xlsx`** | **`openpyxl`** | Preserves existing templates, styles, tables, CF | Does **not** recalculate formulas; must prefix `_xlfn.` for modern M365 funcs |
+| **Python: Fast High-Volume New `.xlsx`** | **`XlsxWriter`** | Blazing speed, native Excel charts, rich conditional formatting, streaming `constant_memory` | **Write-only** (cannot modify existing workbooks) |
+| **Python ↔ Desktop Excel COM** | **`xlwings`** (`xlwings/xlwings`) | Native recalc, PDF export, VBA invocation, Python UDFs | Requires desktop Excel installed |
+| **Python ↔ Google Sheets** | **`gspread`** (`burnash/gspread`) | Clean Pythonic Sheets API wrapper (batch reads/writes) | Respect **`300 rpm`** API quota + `429` backoff |
+| **Node/TS: Fast Multi-Format Parse** | **`SheetJS`** (`xlsx`) | `XLSX`, `XLSB`, `XLS`, `ODS`, `CSV` at extreme speed | Community npm lags CDN; rich styling needs Pro |
+| **Node/TS: Richly Styled Reports** | **`ExcelJS`** (`exceljs/exceljs`, MIT) | Great borders, fills, images, data validation, streaming | Larger bundle / slower on 500K-row dumps |
+| **C# / .NET Server `.xlsx`** | **`ClosedXML`** (`ClosedXML/ClosedXML`) | Clean OOP API over OpenXML SDK, zero Excel needed | Server-only (`.NET`) |
+| **Self-Hosted Web Grid UI** | **`Univer`** (`dream-num/univer`) | Full collaborative Google-Sheets-like browser UI | Modern replacement for **archived `Luckysheet`** |
+
+**Rule of Thumb for Agent Deliverables:** Generate with **`openpyxl` / `XlsxWriter`** → ALWAYS verify formula results & PNG renders via **Excel COM (`xlwings` / `pywin32`)** (or LibreOffice headless on Linux) → check **`0` formula errors + `0` `###` + `0` stray processes**!

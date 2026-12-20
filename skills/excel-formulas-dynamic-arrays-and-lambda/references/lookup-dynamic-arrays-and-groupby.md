@@ -297,3 +297,18 @@ Excel stores formulas internally in US English XML (`en-US`), so Excel translate
 ## Source Attribution
 - Preserved legacy craft: *Top 10 Most Important Excel Formulas* (The Organic Chemistry Tutor), *اهم المعادلات الاحصائية في الاكسل* (Mohamed Al Assaal), *`DGET` lookup* (`IDEA-0147`, Excel Online), *Small Business Inventory/Sales/Profit* (`IDEA-0416`, Tech Table Tutor), *Daily Activity Tracker* (`IDEA-0061`, Spreadsheet Life).
 - Modern Excel 365 extensions (`XLOOKUP`, `FILTER`, `GROUPBY`, `PIVOTBY`, `LET`, `LAMBDA`, `REGEX*`) reflect standard Microsoft 365 Excel specifications.
+
+---
+
+## 7. Modern Excel 2024–2026 Functions & Version Compatibility Guard (`v1.6`)
+
+| Function | Purpose & Copy-Ready Example | Compatibility Caveat |
+| :--- | :--- | :--- |
+| **`GROUPBY`** | Formula-driven summary table (updates **instantly**, zero Pivot `Refresh`!): `=GROUPBY(tbl[Region], tbl[Sales], SUM, 3, 1, -2)` | **M365 Current Channel only** (`#NAME?` in Excel 2016/2019/older build 20326!) |
+| **`PIVOTBY`** | Full 2D formula cross-tab (rows × cols): `=PIVOTBY(tbl[Region], tbl[Category], tbl[Sales], SUM, 3, 1)` | Same — **always verify host Excel build before shipping!** |
+| **`PERCENTOF`** | Category share inside `GROUPBY`/`PIVOTBY`: `=GROUPBY(tbl[Cat], tbl[Sales], PERCENTOF)` | M365 only |
+| **`TRIMRANGE` / `.:.`** | Strip trailing empty rows/cols from whole-column refs **without slow full-column scans**: `=SUM(TRIMRANGE(B:B))` or dot-ref `=B.:.B` | M365 only *(legacy fallback: `Ctrl+T` Table ref `tbl[Col]`!)* |
+| **`REGEXTEST` / `REGEXEXTRACT` / `REGEXREPLACE`** | Native regex validation & extraction: `=REGEXEXTRACT(A2, "[A-Z]{3}-\d{4}")` | M365 only *(legacy fallback: `Power Query` or VBA `VBScript.RegExp`!)* |
+| **`=PY(...)`** | Native cloud Python (`pandas`/`NumPy`/`seaborn`) in-grid | M365 Business/Enterprise (`#BLOCKED!` offline!) |
+
+> **Golden Compatibility Rule (Verified Live on Build `20326`!):** When delivering `.xlsx`/`.xlsm` files to unknown client Excel installs OR generating via `openpyxl`, default to **universal functions (`SUMIFS`, `COUNTIFS`, `INDEX/MATCH`, `IFERROR`, `SUMPRODUCT`)** so recipients never hit `#NAME?` or `_xlfn.` errors. Unlock `GROUPBY`/`PIVOTBY`/`TRIMRANGE`/`REGEX*` only after confirming **Microsoft 365 Current Channel** during the Discovery Gate!

@@ -140,3 +140,19 @@ When modeling GCC/Islamic-finance entities (`Murabaha`, `Ijara`, `Sukuk`, `Musha
 - Compute **Profit Rate / Rental Markup** on remaining principal (avoid compounding late-payment penalty interest into revenue!).
 - Check standard AAOIFI financial screening ratios where requested: `Debt / Market Cap < 30%`, `Interest-Bearing Cash+Deposits / Market Cap < 30%`, `Non-Compliant Income / Total Revenue < 5%`.
 - In DCF, substitute the **unlevered equity/asset discount rate (or Islamic hurdle rate)** labeled transparently as `Expected Cost of Capital / Hurdle Rate` instead of claiming tax-deductible conventional `Riba` interest shields where legally inapplicable.
+
+---
+
+## 7. FAST Standard & ICAEW-Compliant Financial Modeling Rules (`v1.6`)
+
+Officially recognized by **ICAEW** as compliant with its *Twenty Principles* — [`fast-standard.org`](https://www.fast-standard.org/):
+
+| Pillar | Concrete Rule in Every Model | Anti-Pattern Banned |
+| :--- | :--- | :--- |
+| **F — Flexible** | Single `Assumptions / Inputs` block + scenario selector (`Bear / Base / Bull`) drives all 3 statements & DCF dynamically | Copying entire workbook tabs per scenario |
+| **A — Appropriate** | Simplest readable formula wins (`SUMIFS`, `INDEX/MATCH`, corkscrew roll-forwards) | Clever 6-line nested formulas nobody can audit |
+| **S — Structured** | Strict layer tabs: `Cover` → `Control/Checks` → `Inputs` → `Calcs/Schedules` → `Outputs (3-Stmt/DCF)` → **single shared left-to-right timeline** (e.g., Col `J` = FY2026 across EVERY sheet!) | Misaligned column years across tabs |
+| **T — Transparent** | Break complex logic into **Ingredient Rows** above the calculation row (`<= 1–2` ops/cell), **zero buried hardcodes**, corkscrews (`Opening + Additions - Reductions = Closing`) | Embedding `*1.15` or `+50000` inside formulas |
+
+- **Circularity Switch Guard:** Never leave Excel Iterative Calculation blindly ON — build an explicit binary `Circ_Breaker` toggle (`1 = Active, 0 = Break`) inside `Control`, using Beginning-of-Period Debt interest (`=BoP_Debt * Rate`) whenever possible for zero circularity!
+- **Sign Convention Banner:** State clearly in row `4` of every schedule (`Positive = Cash Inflow / Asset; Negative = Outflow / Expense` OR `(Expenses shown positive, subtracted explicitly)` — pick ONE and never mix!).

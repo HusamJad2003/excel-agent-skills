@@ -16,7 +16,20 @@
 
 ---
 
-## What Is New in Excel `v1.5` (Top-500 Video Chapter Mining Across `22,742` Videos!)
+## What Is New in Excel `v1.6` (Academic Error Studies, FAST/ICAEW, `2026` Google Sheets Quotas & Open-Source Projects!)
+
+*Full research dossier: [`docs/research/excel-gsheets-studies-and-oss-projects.md`](docs/research/excel-gsheets-studies-and-oss-projects.md) — synthesizing peer-reviewed studies (**Panko**, **Powell-Baker-Lawson**, **EuSpRIG**, **Barchard & Pace 2011**), **ICAEW Twenty Principles**, **FAST Standard**, **2024–2026 Excel & Google Sheets ceilings**, and **verified GitHub engines & production Apps Script repos**.*
+
+- **[`excel-google-sheets-and-apps-script`](skills/excel-google-sheets-and-apps-script/SKILL.md):** Updated to **`20M`-cell** 2026 ceiling (doubled from `10M`!), exact Apps Script quotas (`6m` / `30s` / `90m vs 6h` / `300 rpm` Sheets API / `10 MB` `IMPORTRANGE`), **`LockService.getScriptLock()`** safe-append code, and **5 real OSS GitHub business apps** (`rameezscripts` 21-module ERP, `wannabeweb3guy`, `samuelgursky`, `touhidulislam1999`, `Brmanzo`).
+- **[`excel-audit-and-mcp-workbook-control`](skills/excel-audit-and-mcp-workbook-control/SKILL.md):** Added **Panko (`94%`) / Powell-Baker-Lawson (`0.9%–1.8%` CER)** empirical evidence, 4 **EuSpRIG** disaster gates (*London Whale*, *Reinhart & Rogoff*, *PHE `.xls` 65K truncation*, *MI5*), and the **ICAEW 8-check audit sign-off**.
+- **[`excel-financial-modeling-and-valuation`](skills/excel-financial-modeling-and-valuation/SKILL.md):** Added **FAST Standard** rules (`Flexible / Appropriate / Structured / Transparent`), `Circ_Breaker` toggle & sign-convention banner.
+- **[`excel-formulas-dynamic-arrays-and-lambda`](skills/excel-formulas-dynamic-arrays-and-lambda/SKILL.md):** Added **2024–2026 `GROUPBY`, `PIVOTBY`, `PERCENTOF`, `TRIMRANGE` (`.:.`), `REGEX*`, `=PY()`** compatibility guard (`#NAME?` safety rule!).
+- **[`excel-ai-copilot-python-and-openpyxl`](skills/excel-ai-copilot-python-and-openpyxl/SKILL.md):** Added open-source engine selector (**`Univer`**, **`SheetJS`**, **`ExcelJS`**, **`openpyxl`**, **`XlsxWriter`**, **`xlwings`**, **`gspread`**, **`ClosedXML`**).
+- **[`excel-data-entry-operations-and-qa`](skills/excel-data-entry-operations-and-qa/SKILL.md):** Added human error-rate research (`0.5%–4%` single entry, `~0.8%` visual-check failure, **`<=0.01%` DDE**) + 3-check Batch Gate.
+- **[`excel-spreadsheet-design-and-themes`](skills/excel-spreadsheet-design-and-themes/SKILL.md)** & **[`excel-corporate-accounting-and-gl`](skills/excel-corporate-accounting-and-gl/SKILL.md):** Added 7-layer **FAST/ICAEW** tab-color taxonomy, period-lock date guard, `Dr=Cr` close gate & 4 sub-ledger tie-outs.
+- **Zero Startup Token Growth:** All 28 YAML headers remain flat at **`1,114` est. tokens** (`-Lean`: **`36`**)!
+
+## What Was Added in Excel `v1.5` (Top-500 Video Chapter Mining Across `22,742` Videos!)
 
 *Mined **`5,417` official timestamped chapter headings** from **`500` top EN/AR videos** (`481` with `>=3` chapters, `96.2%`) stratified across **27 specialist skill buckets** — documented transparently in [`docs/research/top-500-video-chapters-synthesis.md`](docs/research/top-500-video-chapters-synthesis.md) (metadata & chapters only; zero third-party captions scraped).*
 
@@ -70,7 +83,7 @@
 
 ## Origin & Evidence Base (`17,160` Videos + `120` Local MP4s)
 
-This repository distills a verified, zero-duplicate research library into **28 modular `SKILL.md` skills** and **`56` unabridged `references/*.md` runbooks** (`621,470` bytes under `skills/`):
+This repository distills a verified, zero-duplicate research library into **28 modular `SKILL.md` skills** and **`56` unabridged `references/*.md` runbooks** (`637,195` bytes under `skills/`):
 
 - **`12,426` Excel & Google Sheets videos** (`3,017.7` hours) — covering Company UI shells, Macros/VBA/UserForms, Office Scripts, Power Query, Pivot/DAX, Charts, Statistics/MegaStat, Google Sheets, Apps Script, Copilot & Python in Excel.
 - **`4,734` ERP, Odoo, Zoho, Accounting & Data Entry videos** (`1,645.7` hours) — zero overlap across catalogs (**`17,160` unique videos · `4,663.4` total hours · `1,305,020,101` views · `17,031,550` likes · `12,411` EN / `4,749` AR**).
@@ -94,7 +107,7 @@ This repository distills a verified, zero-duplicate research library into **28 m
 | **Startup Discovery (All 28 YAML Headers)** | **`1,114`** | **`1,040`** | **`665`** | `28` headers |
 | **All Active (`fm + body` sum)** | **`12,792`** | — | **`7,461`** | `28` `SKILL.md` |
 | **Avg 1-Skill Active Load** | **`457`** | — | **`266`** | `1` skill |
-| **On-Demand `references/`** *(loaded 1 at a time)* | **`140,565`** | — | **`102,131`** | `56` `.md` files |
+| **On-Demand `references/`** *(loaded 1 at a time)* | **`144,473`** | — | **`104,892`** | `56` `.md` files |
 | **Reusable VBA Templates (`templates/vba_modules/`)** | **`15,265`** | — | **`8,246`** | `4` `.bas` files |
 | **Companion `AGENTS.md`** | **`284`** | — | **`161`** | `1` file |
 

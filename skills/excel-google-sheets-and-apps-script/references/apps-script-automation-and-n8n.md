@@ -311,3 +311,45 @@ function doPost(e) {
 - *Mazen Analytics* — [ازاي تعمل سيستم كامل للبزنس بأستخدام Google app script و ال Ai](https://www.youtube.com/watch?v=8YYYzgKEQgU)
 - *Kariim Nabiil - كريم نبيل* — [002 n8n with Karim: إزاي توصل جوجل شيتس بالجيميل](https://www.youtube.com/watch?v=HdU_jOthCDc) (139K views)
 - *Mohammad Rameez Imdad* — [n8n + Google Sheets + Gmail Alerts](https://www.youtube.com/watch?v=YqorbcCGAqE) · [n8n WhatsApp Automation to Google Sheets](https://www.youtube.com/watch?v=8SYF5xXNC6U) · [CRUD Web Dashboard: Google Sheets + Apps Script + React](https://www.youtube.com/watch?v=nD0IyJLKio4)
+
+---
+
+## 7. Official 2026 Google Sheets & Apps Script Quotas, Concurrency & Open-Source Blueprints (`v1.6`)
+
+*See full synthesis in [`docs/research/excel-gsheets-studies-and-oss-projects.md`](../../../docs/research/excel-gsheets-studies-and-oss-projects.md).*
+
+### 7.1 Exact Capacity & Quota Table (Avoid Silent Timeouts & `429` Crashes!)
+| Limit / Quota | Consumer (`@gmail.com`) | Google Workspace | Engineering Defense |
+| :--- | :--- | :--- | :--- |
+| **Workbook Cell Ceiling (`2026`)** | **`20,000,000` cells** *(doubled from 10M!)* | **`20,000,000` cells** | Prune empty trailing rows/cols; move raw logs `>200K` rows to **Connected Sheets (BigQuery)** |
+| **Max Columns / File Size** | `18,278` cols (`ZZZ`) · `~100 MB` | Same | Normalize into relational tabs |
+| **`IMPORTRANGE` / `IMPORT*`** | **`10 MB`/req** · `50` `IMPORT*` | Same | Consolidate via Apps Script batch sync instead of chaining `IMPORTRANGE`! |
+| **Script Runtime / Custom Fn** | **`6 min`** / **`30 sec`** | `6 min` / `30 sec` | Chunk loops + save cursor in `PropertiesService` + schedule continuation trigger |
+| **Daily Trigger Runtime** | `90 min/day` | `6 hrs/day` | Never poll every 1 min unnecessarily |
+| **`UrlFetchApp` / `MailApp`** | `20K` / `100` recips/day | `100K` / `1,500`/day | Queue & deduplicate alerts |
+| **`PropertiesService` / `CacheService`** | `500 KB` (`9 KB/val`) / `100 KB/key` (`6h` TTL) | Same | Store API keys **only** in `ScriptProperties`, never in cells! |
+| **Sheets API Rate Limit** | **`300 rpm/project`** (`60 rpm/user`) | Same | Batch `getValues()`/`setValues()` + **exponential backoff on HTTP `429`**! |
+
+### 7.2 Production `LockService` + Batch Write Guard (Prevents Race Conditions!)
+Whenever multiple users or a Web App (`doPost`) write concurrently to the same Sheet:
+```javascript
+function appendRowSafely(sheetName, rowValues) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) {
+    throw new Error('Sheet busy — please retry in a moment.');
+  }
+  try {
+    const sh = SpreadsheetApp.getActive().getSheetByName(sheetName);
+    sh.appendRow([new Date(), ...rowValues]); // Static timestamp (never =TODAY()!)
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+}
+```
+### 7.3 Verified Open-Source Google Sheets + Apps Script Reference Architectures
+- **[`rameezscripts/wholesale-distribution-management-system-google-sheets-apps-script`](https://github.com/rameezscripts/wholesale-distribution-management-system-google-sheets-apps-script):** 21-module ERP (FIFO batches, POs, commissions, P&L, RBAC, React/DataTables Web App).
+- **[`wannabeweb3guy/solid-inventory-management-system`](https://github.com/wannabeweb3guy/solid-inventory-management-system):** Small-biz inventory using **static date stamping** (prevents `=TODAY()` corruption!) + smart row detection.
+- **[`samuelgursky/invoicing`](https://github.com/samuelgursky/invoicing):** Sheet row → Google Docs template → auto-versioned Drive PDF invoicing.
+- **[`touhidulislam1999/Order-Management-and-Invoice-System-Using-Google-Apps-Script`](https://github.com/touhidulislam1999/Order-Management-and-Invoice-System-Using-Google-Apps-Script):** Forms → Sheets → Drive invoices.
+- **[`Brmanzo/Google-Sheets-Accounting-Tools`](https://github.com/Brmanzo/Google-Sheets-Accounting-Tools):** Modular Apps Script ledger/accounting helpers.

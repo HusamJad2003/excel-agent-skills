@@ -199,3 +199,27 @@ def com_recalc_copy(src_xlsx: str, out_xlsx: str) -> None:
 | CRITICAL | 1 | `04_3Stmt!F18` | Buried hardcode `=SUM(F12:F17)+50000` | Move `50000` to blue `01_Inputs` row |
 | HIGH | 1 | `Archive_Old` | `veryHidden` tab linked by `00_Cover!D4` | Unhide/verify or archive cleanly |
 ```
+
+---
+
+## 6. Empirical Research Benchmarks & Famous Failure Controls (`v1.6`)
+
+*Anchored to **Panko** field audits, **Powell, Baker & Lawson** (*Decision Support Systems*, 2008), **EuSpRIG**, and **ICAEW Twenty Principles** — full dossier: [`docs/research/excel-gsheets-studies-and-oss-projects.md`](../../../docs/research/excel-gsheets-studies-and-oss-projects.md).*
+
+- **Why Auditing Is Mandatory (Not Optional):**
+  - `~94%` of audited operational spreadsheets contain errors (*Panko* field audits).
+  - Empirical formula-cell error rate (CER): **`0.9%–1.8%`** under rigorous *Powell, Baker & Lawson* audits (`~5.2%` early aggregate estimate) — **on a 5,000-formula sheet, that is `45–90` hidden defects!**
+- **4 Mandatory Anti-Disaster Gates (Derived from EuSpRIG Horror Stories):**
+  1. **JPMorgan "London Whale" (`$6.2B+`, 2012):** *Zero manual cross-file copy-paste* + independent reasonableness check on every volatility/risk/ratio divisor (`SUM` vs `AVERAGE` bug!).
+  2. **Reinhart & Rogoff (2010/2013):** *Zero static partial row ranges* inside aggregations — enforce **Excel Tables (`Ctrl+T`)** (`tbl[Col]`) so omitted rows can never silently flip signs (`+2.2%` vs `-0.1%`).
+  3. **Public Health England COVID-19 (`~16,000` lost rows, 2020):** **HARD BAN on legacy `.xls` (`65,536`-row silent truncation!)** — always `.xlsx`/`.xlsm` + assert `RowCount_Loaded == RowCount_Source`!
+  4. **MI5 (2005):** Primary-key & length checksum validation + `sys_AuditLog` sign-off before any external export/email/webhook!
+- **ICAEW Twenty Principles Core 8-Check Audit Sign-Off:**
+  - [ ] `About / Home` documentation tab present (P7)
+  - [ ] Data, Calculations, and Presentation separated onto distinct layers (P10)
+  - [ ] Zero hardcoded constants buried inside formula expressions (P12)
+  - [ ] Consistent drag-formulas across every row/column (zero mid-row overrides!)
+  - [ ] Zero `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`, `#N/A`, `#NUM!`, `#SPILL!`, `#CALC!` after `CalculateFullRebuild`
+  - [ ] Zero legacy `.xls` / external broken `[Book1.xlsx]` links
+  - [ ] `Checks` roll-up tab shows `ALL PASS / BALANCED (0.00)`
+  - [ ] Formula/system cells protected + version & backup dated (P14–P20)

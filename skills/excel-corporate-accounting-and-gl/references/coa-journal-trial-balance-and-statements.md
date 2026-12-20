@@ -204,3 +204,18 @@ Cumulative `EntryDate <= EndDate` (`Posted`, `excl. CLOSE` when pulling unclosed
 10. [ ] VAT Return summary ties to GL (`2130 Output - 1160 Input`).
 11. [ ] `Adjusted TB` balanced, `BS BALANCED`, `CF TIED` (`0.00` diffs).
 12. [ ] Snapshot statements to `08_Close_Archive` (`Paste Values`), lock prior period date guard, export A4 PDF pack!
+
+---
+
+## 8. Audit-Grade Close Controls (`EuSpRIG` + `ICAEW` Governance, `v1.6`)
+
+Eliminate silent accounting misstatement risks (*Panko / Powell-Baker-Lawson / London Whale lessons*):
+1. **Immutable Period-Lock Guard:** Store `Close_Lock_Date` inside `Config`; wrap journal/entry validations with `=[@Date] > Config!$B$4` so clerks cannot accidentally post into a closed month!
+2. **Double-Entry Zero-Tolerance Gate (`Dr = Cr`):** Display a master close flag at the top of `Home`, `Dashboard`, and `GL_Check`: `=IF(ABS(ROUND(SUM(Dr)-SUM(Cr),2))<0.01,"BALANCED","UNBALANCED — STOP CLOSE")`. Block PDF board-pack export whenever `UNBALANCED`!
+3. **Sub-Ledger to GL Tie-Outs (4 Mandatory Ties):**
+   - `SUM(tbl_AR[Balance]) == GL 1130 (Accounts Receivable)`
+   - `SUM(tbl_AP[Balance]) == GL 2110 (Accounts Payable)`
+   - `SUM(tbl_Inventory[ExtCost]) == GL 1140 (Inventory)`
+   - `Bank Statement Ending == GL 1110 (Bank) ± Outstanding Items`
+4. **Source-Document & Cross-Reference Integrity:** Every posted JE row carries `DocRef`, `PostedBy`, `PostedAt` (static timestamp, never `=TODAY()`!), and `BatchID` so external auditors can trace `Trial Balance → GL → JE → Source PDF` in `<30 seconds`.
+5. **Versioned Archive Snapshot:** At period close, **export static Values copy (`YYYY-MM_Closed_TB.xlsx`) + signed A4 PDF** to read-only backup storage — never let next month's `TODAY()` or `XLOOKUP` rewrite prior-year audited financials!

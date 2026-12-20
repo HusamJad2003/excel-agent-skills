@@ -86,3 +86,21 @@ At every shift end (Morning → Evening → Night, or Daily Clerk Close), the ou
 | **Last Posted Sequential ID** | `MAX` or last row ID (`ORD-20261220-0482`) | No skipped/missing numbers! |
 | **Backup Snapshot Saved?** | Timestamped copy `Operations_20261220_ShiftA.xlsx` | **Yes** (never leave single copy!) |
 | **Outgoing / Incoming Clerk Initials + Time** | Manual locked cell (`Ctrl+;` + `Ctrl+Shift+:`) | Required before logout |
+
+---
+
+## 7. Empirical Data-Entry Error Research & Why Visual Checking Fails (`v1.6`)
+
+*Anchored to **Barchard & Pace (2011)** & **NIH clinical data-management audits** — full dossier: [`docs/research/excel-gsheets-studies-and-oss-projects.md`](../../../docs/research/excel-gsheets-studies-and-oss-projects.md).*
+
+| Method | Typical Error Rate (Per Field) | Cost / Practicality | When to Mandate |
+| :--- | :---: | :--- | :--- |
+| **Single Human Entry (No Controls)** | **`0.5% – 4.0%`** *(raw clinical up to `6%`)* | `1×` labor | **Unacceptable** for cash, payroll, tax, or patient/ID records! |
+| **Visual Self-Checking (Proofreading Own Screen)** | **`~0.8%` errors survive** | `1.3×` labor | **Scientifically unreliable** — brain sees what it *intended* to type! |
+| **Batch Control Totals + Validation Rules** | Cuts numeric/missing-row errors dramatically | `1.05×` labor | **Default Baseline** on every Excel/Sheets intake batch (`Row Count + Sum Check + Checksum`!) |
+| **Independent Double Data Entry (DDE)** | **`<= 0.01%`** | `2×` labor | Payroll bank transfers, high-value invoices, blind cash counts, master ID loads |
+
+### Practical 3-Check Batch Gate (Near-DDE Safety Without `2×` Labor)
+1. **Hash / Batch Sum Check:** Clerk reads **Total Invoice Amount + Record Count** off the paper batch *before* keying → Excel compares `SUM(Staged) - Control_Total = 0.00` (blocks `POST` button until `0.00`!).
+2. **Primary-Key / Checksum Lock:** Length validation + `@` Text format for 14+ digit National IDs/IBANs + **Luhn / IBAN Mod-97** check where applicable.
+3. **Blind Dual-Keying for Cash/High-Risk Totals:** Outgoing clerk counts denominations **blind** (`Expected_Cash` masked); incoming clerk independently recounts opening float → any delta flags `DISPUTE` immediately with immutable timestamp!

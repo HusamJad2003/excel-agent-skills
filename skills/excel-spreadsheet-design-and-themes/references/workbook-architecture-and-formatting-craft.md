@@ -93,3 +93,19 @@ Compare distant columns (e.g., `2016` vs `2026` budgets) side by side while writ
 - [ ] Whitespace padding (`buffer col width = 3`, generous `row height`) between cards and panels.
 - [ ] Every formula cell visually separated from hardcoded operator inputs.
 - [ ] Headers/Footers configured before calling the workbook "final".
+
+---
+
+## 7. FAST & ICAEW Tab-Layer Taxonomy (Standardize Every Corporate Workbook, `v1.6`)
+
+Separate every file into **predictable, color-coded layers** so any accountant, auditor, or CFO understands the entire workbook in 10 seconds (*ICAEW Principles P7, P9, P10, P13, P14*):
+
+| Layer Order | Example Tabs | Tab Color (Hex) | User Edit Permission |
+| :-: | :--- | :--- | :--- |
+| **1. Cover & Nav** | `Home`, `About`, `TOC`, `User_Guide` | Deep Slate `#0F172A` | Locked (Buttons/Links only) |
+| **2. Control & Checks** | `Checks`, `GL_Check`, `Alerts`, `Dashboard` | Emerald `#0F766E` / Crimson `#B91C1C` (if err) | Locked (`BALANCED = 0.00` hub!) |
+| **3. Inputs & Master** | `Inputs`, `Assumptions`, `Config`, `Products`, `Customers` | Royal Blue `#1D4ED8` | **Unlocked blue `#EFF6FF` cells ONLY** |
+| **4. Operational Logs** | `Sales_Log`, `Purchases_Log`, `Cash_Moves`, `Staging` | Teal `#0D9488` | Structured `Ctrl+T` Tables (append-only!) |
+| **5. Calculations / Engine** | `KPIs_Calc`, `Schedules`, `PQ_Outputs`, `Prep` | Cool Gray `#64748B` | Strictly Locked (zero manual edits!) |
+| **6. Print / Export Outputs** | `Report_A4`, `Handover_A4`, `Receipt_80mm`, `Invoices` | Amber `#B45309` | Locked (`Print_Area` verified `>=70%`!) |
+| **7. System / Audit Log** | `sys_AuditLog`, `sys_AlertLog`, `tbl_i18n` | Dark Gray `#334155` | `xlSheetVeryHidden` UX gate *(remember: not DRM!)* |
