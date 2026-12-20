@@ -1,6 +1,8 @@
-# Token Budget & Context Benchmarks (`excel-agent-skills` v7.1 Ultra-Lean — 23 Skills)
+# Token Budget & Context Benchmarks (`excel-agent-skills` v7.2 Ultra-Lean — 23 Skills)
 
-Measured directly across every file inside `skills/` (**`23`** `SKILL.md` files and **`46`** `references/*.md` files: **`490,583` bytes total**) plus **`4`** reusable VBA `.bas` template modules inside `templates/vba_modules/` (**`62,624` bytes**).
+> **v7.2 Re-Measurement (Dec 20, 2026 — after deepening 3 Advanced Excel refs):** `23` `SKILL.md` + `46` `references/*.md` = **`501,667` bytes** · **Startup `FM` = `917` est. tok (unchanged!)** · `BODY` = **`9,228`** · Active sum = **`10,145`** (`avg ~441`) · On-demand `references/` = **`113,929` est. tok** (`+2,693` pure Advanced Excel depth, zero startup bloat!). Per-skill table below preserves the v1.0 baseline breakdown.
+
+Measured directly across every file inside `skills/` (**`23`** `SKILL.md` files and **`46`** `references/*.md` files: **`490,583` bytes total** at v1.0 baseline) plus **`4`** reusable VBA `.bas` template modules inside `templates/vba_modules/` (**`62,624` bytes**).
 
 > **True Progressive Disclosure (IDE-Safe):** All **23** YAML headers consume only **`917` est. tokens** (`856` YAML-payload-only excluding `---` delimiters — avg **`~37–40` tokens/skill**), or just **`36` est. tokens (`34` payload-only)** in **`-Lean`** mode (nesting 22 specialists inside `excel-studio-orchestrator/specialists/`).
 >

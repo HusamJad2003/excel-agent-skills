@@ -1,6 +1,6 @@
 # Comprehensive Excel Ecosystem, Workspace & Local Inventory Audit
 
-Exhaustive read-only sweep across **(1)** all `13` top-level folders in `c:\skills projects\`, **(2)** all `3` local installed AI skill roots (`200` installed skill folders), **(3)** all un-scanned / under-sampled YouTube channels and cross-app CSVs, and **(4)** the public GitHub Excel AI Agent Skills & MCP server ecosystem — closing with an evidence-backed **Gap Analysis** vs. our **21-skill `excel-agent-skills`** library.
+Exhaustive read-only sweep across **(1)** all `13` top-level folders in `c:\skills projects\`, **(2)** all `3` local installed AI skill roots (`200` installed skill folders), **(3)** all un-scanned / under-sampled YouTube channels and cross-app CSVs, and **(4)** the public GitHub Excel AI Agent Skills & MCP server ecosystem — closing with an evidence-backed **Gap Analysis** that expanded our library from `21` to **`23` `excel-agent-skills`** (and later triggered the `v7.2` **`16,741` pure-Excel** harvest adding `MrExcel.com`, `exceljet`, `Contextures`, `Computergaga`, `Oz du Soleil`, `Excel Off The Grid`, `Mohammad Jawish`, `Fathy Kasim` & `دروس hr أونلاين`).
 
 > **Verification Policy:** Every file count, folder count, skill name, video overlap count, and channel stat below is measured directly by read-only Python inspection. Public GitHub repository scopes come from live `search_web` results (no fabricated star counts or unverified metrics).
 
@@ -112,7 +112,7 @@ Inspection of `excel_channels_discovered.json` (`72` channels total, `0` complet
 
 ---
 
-## 5. Honest Gap Analysis vs. Our `21` `excel-agent-skills`
+## 5. Honest Gap Analysis vs. Our `21` → `23` `excel-agent-skills` *(Historical Snapshot — Both Add Gaps Closed in `#22` & `#23`)*
 
 Evaluating every pattern found across the local workspace, installed roots, and public GitHub ecosystem reveals **exactly `3` candidate gap areas** — with clear **ADD vs. SKIP** recommendations:
 
