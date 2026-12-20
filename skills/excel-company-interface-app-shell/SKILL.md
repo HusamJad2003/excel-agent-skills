@@ -16,8 +16,8 @@ Build **desktop-app Company Interfaces** in Excel: Launchpad, Dark/Light Navigat
 ## Hard Engineering & Multilingual Guards
 - **ALWAYS** keep frozen shell coords, gridlines OFF (`Alt+W+V+G`), one shared `Application.Caller` nav macro (or `Ctrl+K`), and a visible **`Restore Excel UI`** button + `BeforeClose`/`Deactivate` recovery.
 - **ALWAYS** mirror RTL via `ws.DisplayRightToLeft = True` (`Col A:C` shifts right automatically), keep tab/shape IDs ASCII (`nav_Home`), and load UI labels from `tbl_i18n` (`ChrW` fallback).
-- **NEVER** claim `xlSheetVeryHidden` is cryptographic DRM (it is UX gating), duplicate nav macros, or trap users with hidden Ribbon/Formula Bar.
-- **Verify:** Open/close restores Excel chrome, every nav pill highlights active tab, zero `#REF!`, crisp LTR/RTL PDF/PNG.
+- **NEVER** claim `xlSheetVeryHidden` is cryptographic DRM (it is UX gating), duplicate nav macros, trap users with hidden Ribbon/Formula Bar, **mash `Arabic / English` slash clutter onto active UI labels**, put wall-of-text password dumps on `Home`, or expose `Expected_Cash` in `BLIND` mode (`Counted_Cash` MUST equal `SUM(denom*qty)`!).
+- **Verify:** All nav tabs load cleanly, every Alert Center row is a clickable **`HYPERLINK`**, single active UI language (via `AR/EN` toggle), RTL mirrors sidebar right with a `2.0–2.5` gutter, and `Close` restores Excel chrome.
 
 ## Full Reference
 - [app-shell-architecture-and-no-vba-sidebar.md](./references/app-shell-architecture-and-no-vba-sidebar.md) — 5-zone grid, Brand Kits, `Ctrl+K` & curved PPT `Fragment` sidebar, RTL mirroring.

@@ -128,3 +128,45 @@ try {
 }
 ```
 Check rendered pages visually for `%PDF-`, zero `#REF!`/`#NAME?`/`###`, balanced margins, and crisp Arabic ligatures.
+
+---
+
+## 5. Direct Physical Printer VBA (Dual Printer: `A4` vs `80mm` Thermal)
+
+Always restore the user's original default Windows printer inside `CleanExit:` so printing a thermal slip never hijacks their A4 laser printer!
+```vba
+Option Explicit
+Public Sub PrintSheetToNamedPrinter(ByVal wsName As String, ByVal printerMatch As String, _
+                                    Optional ByVal copies As Long = 1, _
+                                    Optional ByVal previewOnly As Boolean = True)
+    Dim oldPrinter As String, targetPrinter As String, ws As Worksheet
+    On Error GoTo CleanExit
+    oldPrinter = Application.ActivePrinter
+    targetPrinter = FindPrinterLike(printerMatch)
+    Set ws = ThisWorkbook.Worksheets(wsName)
+
+    If Len(targetPrinter) > 0 Then Application.ActivePrinter = targetPrinter
+    ws.PrintOut Copies:=copies, Preview:=previewOnly, IgnorePrintAreas:=False
+
+CleanExit:
+    On Error Resume Next
+    If Len(oldPrinter) > 0 Then Application.ActivePrinter = oldPrinter
+    If Err.Number <> 0 Then MsgBox "Print error " & Err.Number & ": " & Err.Description, vbExclamation
+End Sub
+
+Private Function FindPrinterLike(ByVal keyword As String) As String
+    ' Enumerate installed Windows printers via WScript.Network (late-bound)
+    Dim net As Object, printers As Object, i As Long
+    On Error Resume Next
+    Set net = CreateObject("WScript.Network")
+    Set printers = net.EnumPrinterConnections
+    For i = 1 To printers.Count - 1 Step 2
+        If InStr(1, CStr(printers(i)), keyword, vbTextCompare) > 0 Then
+            FindPrinterLike = CStr(printers(i))
+            Exit Function
+        End If
+    Next i
+End Function
+```
+- **Safe default:** `previewOnly:=True` during onboarding; flip to `False` only after the clerk confirms the right thermal/A4 driver!
+- **Duplex / Tray:** Excel `PrintOut` cannot set duplex directly — create a dedicated Windows Printer Queue preset (e.g., `"HP_A4_Duplex"` vs `"POS_80mm_Cut"`) and switch to it by name with `FindPrinterLike`.

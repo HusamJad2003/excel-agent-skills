@@ -88,3 +88,31 @@ On Arabic RTL sheets (`rightToLeft = True`):
 - [ ] `Print Titles` configured on multi-page tables.
 - [ ] **Zero `###`**, zero clipped Arabic text, zero orphan last column/row.
 - [ ] **Tabs UNGROUPED** if `Ctrl+Click` was used!
+
+---
+
+## 6. Print Readability Floor, Thermal POS Receipts (`58/80mm`), Labels & Watermarks
+
+*Added in `v1.4` after auditing real-world wholesale/POS workbook prints (`Excel For Freelancers` POS `9.3M`, `المجلة الثقافية` 1-page print `1.1M`, `Chester Tugwell` Labels `565K`).*
+
+### 6.1 Print Readability Floor (`>= 70%` Scale / `>= 8 pt` Effective Font!)
+- **HARD BAN:** Never squeeze `15–22` raw English `snake_case` columns onto `1` landscape `A4` page (`Fit All Columns = 1, Fit Tall = 1`) — that shrinks text to `~4 pt` unreadable dust!
+- **Fix:** Either (a) set a dedicated **Executive Print Summary Area** (`8–11` human-readable columns, `fitToWidth = 1`, `fitToHeight = 0`, `Print Titles` repeated), OR (b) split **Ledger** (multi-page) from **Summary** (1-page dashboard/audit brief). Always check effective scale `%` inside `Ctrl+P` (`>= 70%` for A4 reports!).
+
+### 6.2 Thermal POS Receipts (`58mm` & `80mm` Continuous Roll)
+| Spec | `58mm` Thermal Roll | **`80mm` Thermal Roll (Standard POS)** |
+| :--- | :--- | :--- |
+| **Printable Width** | `~48mm` (`~26–28` Excel chars total) | **`~72mm`** (`~38–40` Excel chars total) |
+| **Margins (in)** | `L/R = 0.06`, `T/B = 0.1` | `L/R = 0.10`, `T/B = 0.15` |
+| **Scaling** | `fitToWidth = 1`, **`fitToHeight = 0`** (auto roll height!) | `fitToWidth = 1`, **`fitToHeight = 0`** (separate `Print Area`!) |
+| **Required Sections** | Store header + Invoice/Date/Time/Cashier + **itemized lines (Item · Qty · Price · Total)** + Subtotal/Discount/Tax/Paid/Change + Barcode/QR + Thank-you | Same + **Cash vs Bank vs Credit split**! |
+- **SEPARATE** Sales Receipt (`Receipt_80mm`) from Shift Handover Slip (`ShiftSlip_80mm`) — never stack two unrelated receipts inside one `fitToHeight=1` A4 box!
+
+### 6.3 Barcode / Shipping Labels (`A4` Sticker Sheets & `Zebra`) & Watermarks
+- **Labels:** Store clean list (`SKU | Name | Price | *Barcode*`) in Excel; print via Word `Mailings > Start Mail Merge > Labels` (exact Avery/thermal grid) OR fixed-height `Zebra 4×6"` / `50×25mm` Excel print template with `0` margins, `100%` scale, pure `#000000` on `#FFFFFF`.
+- **Watermarks (`PAID` / `DRAFT` / `مسودة` / `ملغاة`):** Insert semi-transparent rotated Shape/WordArt (or Header picture via `Page Layout > Print Titles > Header/Footer > Custom Header > Picture` with `Washout`!) — never bake solid gray fills behind table numbers.
+
+### 6.4 BiDi-Safe Official Vouchers & Signature Blocks (Arabic RTL)
+- **Never** mix Arabic prose + trailing colon + English parentheses + `____/____/2026` inside one merged cell — Excel BiDi flips colons (`:(Owner Approval)`) and scrambles date slashes!
+- **Rule:** Place the Arabic label in its own cell (`readingOrder = 2`), English code/date blank/signature line in a **separate LTR cell** (`readingOrder = 1`, e.g., `2026 / ___ / ___`).
+- **Fill `82–92%`** of Portrait A4 vouchers cleanly: Header → Shift/Doc Metadata → **Full Breakdown Table** (e.g., cash denominations `200..0.50`) → Reconciliation → Notes → 3 Signature Boxes!

@@ -15,8 +15,8 @@ Consulting-grade native visuals: McKinsey Radial Bars, KPI Donuts, Waterfalls, B
 
 ## Hard Engineering & Multilingual Guards
 - **ALWAYS:** Include `=100 - [Original %]` (`No Fill`) on McKinsey Doughnuts; run **`Switch Row/Column`** + `Gap Width: 0%` on `100% Stacked Bar` trackers; use `Align > Snap to Grid`; apply **Okabe-Ito** / Gray+1-Accent colorblind-safe series; **`Save as Template`**.
-- **NEVER:** Omit the `100 - Value` helper (stretches rings to 100%), convert a **PivotChart** directly to **Waterfall** (unsupported!), leave gridlines on KPI cards, or skip `Values in reverse order` for **RTL**.
-- **Verify:** Zero-baseline bars, direct data labels, `>= 4.5:1` contrast, print-clean alignment.
+- **NEVER:** Omit the `100 - Value` helper (stretches rings to 100%), convert a **PivotChart** directly to **Waterfall** (unsupported!), leave gridlines on KPI cards, skip `Values in reverse order` for **RTL**, **or leave category axis labels at `y=0` colliding with negative bars** (set `Axes(xlCategory).TickLabelPosition = xlLow` `-4134` whenever any value `< 0`!).
+- **Verify:** Zero-baseline bars, zero overlapping labels/legends, clean single-language legend text (no `Cash / كاش` slash clutter), Doughnut `holeSize 38–50%` (smaller hole for compact dashboard cards so percentages sit squarely inside wedges), `>= 4.5:1` contrast, print-clean alignment.
 
 ## Full Reference
 - [mckinsey-radial-donut-waterfall-and-bullet.md](./references/mckinsey-radial-donut-waterfall-and-bullet.md)

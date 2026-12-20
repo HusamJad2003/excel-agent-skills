@@ -16,7 +16,15 @@
 
 ---
 
-## What Is New in Excel `v1.3` (`+3` Skills → **28 Total / 56 Refs**)
+## What Is New in Excel `v1.4` (Real-World POS / Print / UI Anti-Defect Guards)
+
+*Distilled from live chapter audits of `17` top POS, Dashboard, Inventory & Printing videos (e.g., `Excel For Freelancers` POS `9.3M` `C-jw10s8esw`, Touchscreen POS `1.5M` `1xyvioUP8Ls`, `Deepak EduWorld` Interactive Dashboard `1.1M` `n-y432o5C9o`, `المجلة الثقافية` 1-page Print `1.1M` `ffwSNRrjT_0`, `Chester Tugwell` Labels `565K` `O9IOY7-BKdE`) and verified by fixing every defect in a live 18-sheet wholesale cash-control `.xlsm`:*
+
+- **[`excel-printing-pdf-and-page-setup`](skills/excel-printing-pdf-and-page-setup/SKILL.md):** Added **Section 6** in `page-setup-scaling-and-multisheet-printing.md` (**`>=70%` print readability floor**, `58mm`/`80mm` continuous thermal roll specs with `fitToHeight=0`, Barcode/Shipping Labels, Watermarks, BiDi-safe Arabic vouchers/signatures) + **Section 5** in `batch-pdf-export-and-vba-automation.md` (`PrintSheetToNamedPrinter` + `FindPrinterLike` VBA via `WScript.Network` with safe default-printer restore).
+- **[`excel-company-interface-app-shell`](skills/excel-company-interface-app-shell/SKILL.md):** Hard-banned `Arabic / English` slash clutter on active UI, wall-of-text password dumps on `Home`, and exposing `Expected_Cash` in `BLIND` mode; enforced `Counted_Cash = SUM(denom*qty)`, clickable `HYPERLINK` alert rows, and RTL sidebar gutter padding.
+- **[`excel-charts-visuals-and-mckinsey-graphics`](skills/excel-charts-visuals-and-mckinsey-graphics/SKILL.md):** Added negative-bar category axis rule (`Axes(xlCategory).TickLabelPosition = xlLow` `-4134`), single-language legends, and empirically tested Doughnut `holeSize 38–50%` so percentage labels stay squarely inside wedges.
+
+## What Was Added in Excel `v1.3` (`+3` Skills → **28 Total / 56 Refs**)
 
 - **`#26` [`excel-color-theory-and-palettes`](skills/excel-color-theory-and-palettes/SKILL.md)** — `60-30-10` spreadsheet balance, **10 ready-to-use industry HEX palettes**, WCAG 2.2 AA/AAA contrast pairs, Okabe–Ito colorblind-safe chart series, institutional finance color code, 12-slot `theme1.xml`, pastel heatmaps/Data Bars, print-safe grayscale inks & VBA `HexToRgbLong`.
 - **`#27` [`excel-typography-fonts-and-cell-styling`](skills/excel-typography-fonts-and-cell-styling/SKILL.md)** — Cross-platform LTR/Arabic RTL/CJK/Indic font pairings, modular pt type scale, `###`-free width & row-height formulas, border restraint (no `All Borders`), 6 reusable custom Cell Styles & master 4-section Custom Number Format grammar.
@@ -46,7 +54,7 @@
 
 ## Origin & Evidence Base (`17,160` Videos + `120` Local MP4s)
 
-This repository distills a verified, zero-duplicate research library into **28 modular `SKILL.md` skills** and **`56` unabridged `references/*.md` runbooks** (`575,009` bytes under `skills/`):
+This repository distills a verified, zero-duplicate research library into **28 modular `SKILL.md` skills** and **`56` unabridged `references/*.md` runbooks** (`581,266` bytes under `skills/`):
 
 - **`12,426` Excel & Google Sheets videos** (`3,017.7` hours) — covering Company UI shells, Macros/VBA/UserForms, Office Scripts, Power Query, Pivot/DAX, Charts, Statistics/MegaStat, Google Sheets, Apps Script, Copilot & Python in Excel.
 - **`4,734` ERP, Odoo, Zoho, Accounting & Data Entry videos** (`1,645.7` hours) — zero overlap across catalogs (**`17,160` unique videos · `4,663.4` total hours · `1,305,020,101` views · `17,031,550` likes · `12,411` EN / `4,749` AR**).
@@ -68,9 +76,9 @@ This repository distills a verified, zero-duplicate research library into **28 m
 | :--- | ---: | ---: | ---: | ---: |
 | **Startup (`-Lean` Orchestrator Only)** | **`36`** | **`34`** | **`23`** | `1` header |
 | **Startup Discovery (All 28 YAML Headers)** | **`1,114`** | **`1,040`** | **`665`** | `28` headers |
-| **All Active (`fm + body` sum)** | **`12,629`** | — | **`7,329`** | `28` `SKILL.md` |
-| **Avg 1-Skill Active Load** | **`451`** | — | **`262`** | `1` skill |
-| **On-Demand `references/`** *(loaded 1 at a time)* | **`129,215`** | — | **`94,252`** | `56` `.md` files |
+| **All Active (`fm + body` sum)** | **`12,792`** | — | **`7,461`** | `28` `SKILL.md` |
+| **Avg 1-Skill Active Load** | **`457`** | — | **`266`** | `1` skill |
+| **On-Demand `references/`** *(loaded 1 at a time)* | **`130,599`** | — | **`95,295`** | `56` `.md` files |
 | **Reusable VBA Templates (`templates/vba_modules/`)** | **`15,265`** | — | **`8,246`** | `4` `.bas` files |
 | **Companion `AGENTS.md`** | **`284`** | — | **`161`** | `1` file |
 
