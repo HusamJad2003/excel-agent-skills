@@ -42,6 +42,12 @@ Inspired by Leila Gharani & Chandoo catalog workflows:
 - Power Automate `OneDrive for Business — Convert file` (`Target type: PDF`) converts formatted `.xlsx` sheets cleanly to PDF without desktop Excel running!
 - *(Tip: set clean `PrintArea`, `A4/Letter`, and `Fit Sheet on One Page` in the `.xlsx` template first so the converted PDF never splits columns across pages!)*
 
+### Flow 5: Overdue Alerts JSON → Teams / Outlook / Slack (`ExportAlertsToJson.ts`)
+- Wire [`../../../templates/office_scripts/ExportAlertsToJson.ts`](../../../templates/office_scripts/ExportAlertsToJson.ts) directly into `Excel Online (Business) — Run script`:
+  1. Pass `preferredSource` (`"tbl_AR"` or `"Alerts"`), optional `asOfDateOverrideIso` (`"YYYY-MM-DD"`), and `maxAlerts` (`100`).
+  2. Read the returned JSON (`alertCount`, `totalOverdueAmount`, `countsBySeverity`, `alerts[]`, `markdownSummary`).
+  3. Post `markdownSummary` only when `alertCount > 0` via Teams/Slack/Outlook connectors (zero hardcoded webhooks inside Excel!).
+
 ---
 
 ## 2. Production `Run script` Wiring Rules & Error Traps

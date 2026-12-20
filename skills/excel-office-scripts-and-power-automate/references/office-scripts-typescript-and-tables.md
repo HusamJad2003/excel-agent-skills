@@ -214,7 +214,8 @@ function main(
 
 ---
 
-## 4. Real Catalog Video References
+## 4. Production Template & Real Catalog Video References
+- **Copy-Ready Overdue Alerts JSON Exporter:** [`../../../templates/office_scripts/ExportAlertsToJson.ts`](../../../templates/office_scripts/ExportAlertsToJson.ts) — Reads `tbl_AR` / `tblAlerts` (or `Alerts` worksheet fallback), skips closed/paid rows, handles Excel serial dates & ISO-8601 safely, classifies `CRITICAL`/`HIGH`/`MEDIUM`/`INFO` severity, caps payload (`maxAlerts` `1..500`), and returns typed JSON + `markdownSummary` ready for Power Automate Teams/Outlook/Slack flows (zero secrets, zero outbound `fetch()`).
 - **Office Scripts Auto-Format Reports:** *Automate Reports in Excel using Office Scripts - Time Saving Tip to Auto Format Reports* — Sharon Smith (`4.7 min`): https://www.youtube.com/watch?v=z-62JPTqgiw
 - **Intro to Office Scripts:** *Introduction to Office Scripts & How to Tweak Macros to Automate Tasks in Excel* — Leila Gharani (`14.3 min`): https://www.youtube.com/watch?v=fny4zUycp_w
 - **Archive Completed Tasks (Office Scripts + PA):** *Automatically Move Completed Tasks to an Archive (with Excel Office Scripts & Power Automate)* — Leila Gharani (`20.1 min`): https://www.youtube.com/watch?v=Y7PoYlZUMgo

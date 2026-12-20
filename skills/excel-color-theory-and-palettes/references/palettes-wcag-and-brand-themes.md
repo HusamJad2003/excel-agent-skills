@@ -122,3 +122,52 @@ Pass/Fail badge in `D2`: `=IF(C2>=7,"AAA (≥7:1)",IF(C2>=4.5,"AA Pass (≥4.5:1
 | **5-Category Stacked Bar** | `#0072B2` · `#009E73` · `#E69F00` · `#CC79A7` · `#64748B` |
 
 *(Never pair pure red `#FF0000` with pure green `#00FF00` — indistinguishable to `~8%` of male viewers with deuteranopia/protanopia!)*
+
+---
+
+## 8. Dark-Mode Cockpit Accessibility Pairs (Verified WCAG 2.2)
+
+Dark Executive / NOC / Live Trading workbooks (`#0B1120` canvas, `#111827` cards) demand **separate luminance math** from daylight sheets — never invert light pastels blindly or leave `#000000` borders/text on dark fills.
+
+| Role / Element | Foreground Hex | Background Hex | Ratio (Verified) | Status | Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| Primary Heading / KPI Value | `#F8FAFC` | `#0B1120` | `18.0:1` | AAA | Crisp slate-white, zero halation glare |
+| Card Title / Body Text | `#E2E8F0` | `#111827` | `14.4:1` | AAA | Primary reading ink on elevated dark card |
+| Muted Label / Subtitle | `#94A3B8` | `#111827` | `6.9:1` | AA+ | Safe minimum for captions & axis ticks |
+| Brand Accent Text (`Teal`) | `#2DD4BF` | `#111827` | `9.5:1` | AAA | Links, active sidebar bar, primary KPI |
+| Secondary Accent (`Sky`) | `#60A5FA` | `#111827` | `7.0:1` | AAA | Editable input cues & forecast line |
+| Positive / OK Pill | `#6EE7B7` | `#064E3B` | `6.4:1` | AA+ | `BALANCED`, `OK`, favorable variance |
+| Warning / Low-Stock Pill | `#FDE68A` | `#78350F` | `7.3:1` | AAA | `REORDER`, `DUE SOON`, pending approval |
+| Critical / Overdue Pill | `#FECACA` | `#7F1D1D` | `6.9:1` | AA+ | `OVERDUE`, `EXPIRED`, error flag |
+| Primary Button (Dark Ink) | `#0B1120` | `#14B8A6` | `7.6:1` | AAA | **Use dark ink** on bright teal buttons — white fails AA! |
+| **FAIL — Avoid!** White on Teal | `#FFFFFF` | `#14B8A6` | `2.5:1` | **FAIL** | Swap button text to `#0B1120` or darken fill to `#0F766E` |
+| **FAIL — Avoid!** Dim Border Ink | `#475569` | `#0B1120` | `2.5:1` | **FAIL** | Hairline borders only (`#1E293B`/`#334155`), never readable text |
+
+### Dark-Mode Chart & Print Guardrails
+- **Gridlines & Hairlines:** Set chart major gridlines to `#1E293B` (solid `0.5 pt`) or remove entirely and use direct data labels in `#E2E8F0`.
+- **Series Distinction:** Pair `#14B8A6` (Actual) + `#60A5FA` (Budget) + `#64748B` (Prior Year) + `#FBBF24` (Alert/Target) — all distinct under deuteranopia on `#111827` cards.
+- **No Glowing Neon Borders:** Avoid pure `#00FFFF` / `#FF00FF` outlines or heavy Excel outer glows; separate dark cards via `#111827` fill on `#0B1120` canvas + crisp `0.5 pt` `#334155` borders.
+- **Print-Safe Escape Hatch:** Dark cockpits burn toner and reduce readability on paper! Always apply `Page Setup > Sheet > Black and white` **or** keep a dedicated light `Print_Report` summary tab linked to the same KPIs before exporting `A4`/`Letter` PDFs.
+
+---
+
+## 9. Automated Corporate Rebranding (`apply_corporate_theme_xml.py`)
+
+Instead of manually repainting dozens of tables, PivotTables, charts, and slicers, swap the 12-slot `<a:clrScheme>` inside `xl/theme/theme1.xml` programmatically using the tested standard-library template **[`../../../templates/python/apply_corporate_theme_xml.py`](../../../templates/python/apply_corporate_theme_xml.py)** (preserves `fontScheme`, `fmtScheme`, `vbaProject.bin`, charts, slicers & PivotTables untouched, and runs `zipfile.testzip()` + XML validation before replacing the file):
+
+```bash
+# Built-in industry preset (executive_emerald, corporate_navy, wall_street_slate, dark_cockpit, okabe_ito_a11y)
+python templates/python/apply_corporate_theme_xml.py Input.xlsx Rebranded.xlsx --preset corporate_navy
+
+# Custom client brand overrides
+python templates/python/apply_corporate_theme_xml.py AppShell.xlsm ClientApp.xlsm --name "ClientBrand" --accent1 "#005A9C" --accent2 "#0F766E"
+
+# Full JSON config file overriding name + any subset of the 12 slots
+python templates/python/apply_corporate_theme_xml.py Template.xlsx Branded.xlsx --colors-json brand_theme.json
+```
+
+**Rebranding Checklist:**
+1. Verify all `12` slots (`dk1`, `lt1`, `dk2`, `lt2`, `accent1–accent6`, `hlink`, `folHlink`) are valid 6-digit hex strings.
+2. Remember: cells styled with **direct RGB fills** (`fill.start_color = "FF185C37"`) ignore theme XML swaps — bind Table Styles, Chart Series, and Shapes to **Theme Colors** when building reusable corporate templates!
+3. Run the Section 6 Excel WCAG contrast check on `dk1/lt1`, `dk2/lt2`, and `lt1/accent1` after every rebrand.
+4. Preserve `<a:fontScheme>` pairing (`Segoe UI` / `Arial`) so Arabic RTL shaping never breaks.

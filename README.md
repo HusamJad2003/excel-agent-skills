@@ -1,11 +1,11 @@
-# Excel Agent Skills (`v1.3`) — 28 Standalone AI Skills for Company Interfaces, Color/Typography, Alerts, Accounting/GL, Data Entry Ops, Macros, Power Query, BI, ERP & Google Sheets
+# Excel Agent Skills (`v1.6.1`) — 28 Standalone AI Skills for Company Interfaces, Color/Typography, Alerts, Accounting/GL, Data Entry Ops, Macros, Power Query, BI, ERP & Google Sheets
 
-**An open-source, standalone pure-English library of 28 Excel, Spreadsheet & Automation AI Agent Skills (`1` Master Studio Orchestrator + `27` Granular Specialist Skills) across 5 domains** — distilled from **`17,160` unique YouTube videos (`4,663.4` hours · `1.31B` views)** (expanded to **`16,741` pure Excel videos / `22,742` unique union** in `v1.1`!) and **`120` local training MP4s (`2.84 GB`)**, backed by **`148` curated practical ideas (`EX-001`–`EX-148`)**, **`4` copy-ready VBA `.bas` template modules**, **2 live Excel-verified workbooks** (`7`-tab App Shell + `13`-tab Advanced Pro Mastery System with `0` errors), and **illustrated English & Arabic RTL PDF guides**.
+**An open-source, standalone pure-English library of 28 Excel, Spreadsheet & Automation AI Agent Skills (`1` Master Studio Orchestrator + `27` Granular Specialist Skills) across 5 domains** — distilled from **`17,160` unique YouTube videos (`4,663.4` hours · `1.31B` views)** (expanded to **`16,741` pure Excel videos / `22,742` unique union** in `v1.1`!) and **`120` local training MP4s (`2.84 GB`)**, backed by **`148` curated practical ideas (`EX-001`–`EX-148`)**, **`4` copy-ready VBA `.bas` template modules + Office Script `ExportAlertsToJson.ts` + `apply_corporate_theme_xml.py`**, **2 live Excel-verified workbooks** (`7`-tab App Shell + `13`-tab Advanced Pro Mastery System with `0` errors), and **illustrated English & Arabic RTL PDF guides**.
 
 > **Engineered for Antigravity, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, and any `SKILL.md`-compatible agent** — enforces a **STOP-and-Ask 10-Dimension Company Discovery Hard Gate** before building any workbook, runs a **Native `/swarm` 6-role team** (plus Mode B sequential fallback), **works natively in any language worldwide (LTR · RTL · CJK · BiDi)**, and keeps idle startup across all 28 skills to **`1,114` est. tokens** (`1,040` YAML-payload-only) — or just **`36` tokens (`34` payload-only)** with `-Lean`!
 
-[![28 Excel Skills](https://img.shields.io/badge/Excel%20Skills-28%20(1%20Orchestrator%20%2B%2027)-185C37?style=flat-square)](#what-is-new-in-excel-v13)
-[![Release v1.3](https://img.shields.io/badge/Release-v1.3%20Standalone-059669?style=flat-square)](#what-is-new-in-excel-v13)
+[![28 Excel Skills](https://img.shields.io/badge/Excel%20Skills-28%20(1%20Orchestrator%20%2B%2027)-185C37?style=flat-square)](#what-is-new-in-excel-v161)
+[![Release v1.6.1](https://img.shields.io/badge/Release-v1.6.1%20Standalone-059669?style=flat-square)](#what-is-new-in-excel-v161)
 [![Mandatory EN Guide PDF](https://img.shields.io/badge/Mandatory%20EN%20PDF-14p%20v1.6%20(3.69%20MB)-059669?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
 [![Arabic RTL Guide PDF](https://img.shields.io/badge/Arabic%20RTL%20PDF-8p%20v1.6%20(2.57%20MB)-0F766E?style=flat-square)](#mandatory-english--arabic-rtl-guide-pdfs)
 [![22,742 Videos + 120 MP4s](https://img.shields.io/badge/Distilled%20From-22%2C742%20Videos%20(16.7K%20Excel)-2563EB?style=flat-square)](#origin--evidence-base-17160-videos--120-local-mp4s)
@@ -16,7 +16,14 @@
 
 ---
 
-## What Is New in Excel `v1.6` (Academic Error Studies, FAST/ICAEW, `2026` Google Sheets Quotas & Open-Source Projects!)
+## What Is New in Excel `v1.6.1` (Dark-Mode Accessibility, Corporate Theme XML Swapper & Office Script Alerts Exporter)
+
+- **New Office Script Template ([`templates/office_scripts/ExportAlertsToJson.ts`](templates/office_scripts/ExportAlertsToJson.ts)):** Zero-secret TypeScript Office Script (Excel on the Web + Power Automate) reading overdue/actionable rows from `tbl_AR`/`tblAlerts` (or `Alerts` worksheet fallback), classifying `CRITICAL`/`HIGH`/`MEDIUM`/`INFO` severity, capping payload size (`maxAlerts`), and returning typed JSON + `markdownSummary` ready for Teams/Outlook/Slack flows (`node` TypeScript strip + parse verified). Linked in both `excel-office-scripts-and-power-automate` references!
+- **New Python Theme Swapper ([`templates/python/apply_corporate_theme_xml.py`](templates/python/apply_corporate_theme_xml.py)):** Standard-library OOXML tool swapping the 12-slot `<a:clrScheme>` inside `xl/theme/theme1.xml` (preserving `fontScheme`, `fmtScheme`, VBA macros, charts, slicers & PivotTables) with 5 built-in presets (`executive_emerald`, `corporate_navy`, `wall_street_slate`, `dark_cockpit`, `okabe_ito_a11y`), JSON/CLI overrides, and ZIP+XML validation (`py_compile` + temp `.xlsx` round-trip verified!).
+- **Deepened [`excel-color-theory-and-palettes`](skills/excel-color-theory-and-palettes/SKILL.md) (`14.1 KB` → `17.9 KB` refs):** Added Section 8 **Dark-Mode Cockpit WCAG 2.2 Accessibility Pairs** (verified contrast ratios for `#0B1120`/`#111827`, button-ink & print-safe guardrails) and Section 9 `apply_corporate_theme_xml.py` rebranding playbook.
+- **Zero Startup Token Growth:** All 28 YAML headers stay flat at **`1,114` est. tokens** (`1,040` payload-only; `-Lean`: **`36`**), `642,676` B under `skills/` (`145,852` `c/4` on-demand refs).
+
+## What Was Added in Excel `v1.6` (Academic Error Studies, FAST/ICAEW, `2026` Google Sheets Quotas & Open-Source Projects!)
 
 *Full research dossier: [`docs/research/excel-gsheets-studies-and-oss-projects.md`](docs/research/excel-gsheets-studies-and-oss-projects.md) — synthesizing peer-reviewed studies (**Panko**, **Powell-Baker-Lawson**, **EuSpRIG**, **Barchard & Pace 2011**), **ICAEW Twenty Principles**, **FAST Standard**, **2024–2026 Excel & Google Sheets ceilings**, and **verified GitHub engines & production Apps Script repos**.*
 
@@ -109,8 +116,8 @@ This repository distills a verified, zero-duplicate research library into **28 m
 | **Startup Discovery (All 28 YAML Headers)** | **`1,114`** | **`1,040`** | **`665`** | `28` headers |
 | **All Active (`fm + body` sum)** | **`12,792`** | — | **`7,461`** | `28` `SKILL.md` |
 | **Avg 1-Skill Active Load** | **`457`** | — | **`266`** | `1` skill |
-| **On-Demand `references/`** *(loaded 1 at a time)* | **`144,473`** | — | **`104,892`** | `56` `.md` files |
-| **Reusable VBA Templates (`templates/vba_modules/`)** | **`15,265`** | — | **`8,246`** | `4` `.bas` files |
+| **On-Demand `references/`** *(loaded 1 at a time)* | **`145,852`** | — | **`105,885`** | `56` `.md` files |
+| **Reusable VBA Templates (`templates/vba_modules/`)** | **`15,266`** | — | **`8,248`** | `4` `.bas` files |
 | **Companion `AGENTS.md`** | **`284`** | — | **`161`** | `1` file |
 
 ---
@@ -139,16 +146,19 @@ Download & open **[`templates/Excel_Company_Interface_Showcase.xlsx`](templates/
 
 ---
 
-## Reusable VBA Template Modules (`templates/vba_modules/`)
+## Reusable Automation Templates (`templates/`)
 
-All **4** production `.bas` modules (`1,565` lines · `62,624` bytes · `40` unique public procs/consts) are **100% pure ASCII** (CRLF, zero BOM, `Option Explicit`, `On Error GoTo ErrHandler`, zero unguarded `On Error Resume Next`, `ChrW` Unicode Arabic helpers):
+All **4** production `.bas` VBA modules (`1,565` lines · `62,624` bytes · `40` unique public procs/consts) are **100% pure ASCII** (CRLF, zero BOM, `Option Explicit`, `On Error GoTo ErrHandler`, zero unguarded `On Error Resume Next`, `ChrW` Unicode Arabic helpers) — paired with cloud TypeScript & Python helpers:
 
-| Module | Size | Key Production Capabilities |
-| :--- | ---: | :--- |
-| **[`modErrorAndSpeed.bas`](templates/vba_modules/modErrorAndSpeed.bas)** | `12.0 KB` | Nest-safe speed guard (`EnterFastMode`/`ExitFastMode`), `ResetExcelStateEmergency`, `SysErrorLog`, safe `ListObject`/2D `Variant` helpers, status toast |
-| **[`modCompanyUI.bas`](templates/vba_modules/modCompanyUI.bas)** | `18.5 KB` | Safe Kiosk Mode enter/restore (`SHOW.TOOLBAR`), shared `NavigateToSheet` + active sidebar pill, `xlSheetVeryHidden` role toggle, `ApplySheetDirectionRTL`, `MirrorSidebarShapesForRTL`, `ChrW` `BuildUnicodeText`, overflow-safe salted hash helper (UX gating only) |
-| **[`modCRUDAndSearch.bas`](templates/vba_modules/modCRUDAndSearch.bas)** | `17.0 KB` | `ListObject` + `Variant` array CRUD (`GetNextTableID`, `Insert`/`Find`/`Read`/`Update`/`Delete`), 2D-safe `SearchTableRecords`, `LoadTableToListboxArray`, UTF-8 `ADODB.Stream` CSV writer |
-| **[`modExportPDF.bas`](templates/vba_modules/modExportPDF.bas)** | `15.1 KB` | `SanitizeFileName`, `EnsureOutputFolder`, timestamped paths, `PrintCommunication`-batched A4/Letter 1-page setup, sheet/receipt/multi-sheet PDF export (always ungroups!) |
+| Template | Type | Key Production Capabilities |
+| :--- | :---: | :--- |
+| **[`modErrorAndSpeed.bas`](templates/vba_modules/modErrorAndSpeed.bas)** | VBA (`12.0 KB`) | Nest-safe speed guard (`EnterFastMode`/`ExitFastMode`), `ResetExcelStateEmergency`, `SysErrorLog`, safe `ListObject`/2D `Variant` helpers, status toast |
+| **[`modCompanyUI.bas`](templates/vba_modules/modCompanyUI.bas)** | VBA (`18.5 KB`) | Safe Kiosk Mode enter/restore (`SHOW.TOOLBAR`), shared `NavigateToSheet` + active sidebar pill, `xlSheetVeryHidden` role toggle, `ApplySheetDirectionRTL`, `MirrorSidebarShapesForRTL`, `ChrW` `BuildUnicodeText`, overflow-safe salted hash helper (UX gating only) |
+| **[`modCRUDAndSearch.bas`](templates/vba_modules/modCRUDAndSearch.bas)** | VBA (`17.0 KB`) | `ListObject` + `Variant` array CRUD (`GetNextTableID`, `Insert`/`Find`/`Read`/`Update`/`Delete`), 2D-safe `SearchTableRecords`, `LoadTableToListboxArray`, UTF-8 `ADODB.Stream` CSV writer |
+| **[`modExportPDF.bas`](templates/vba_modules/modExportPDF.bas)** | VBA (`15.1 KB`) | `SanitizeFileName`, `EnsureOutputFolder`, timestamped paths, `PrintCommunication`-batched A4/Letter 1-page setup, sheet/receipt/multi-sheet PDF export (always ungroups!) |
+| **[`ExportAlertsToJson.ts`](templates/office_scripts/ExportAlertsToJson.ts)** | Office Script | Excel on the Web + Power Automate overdue-alerts exporter (`tbl_AR`/`tblAlerts`/`Alerts` → typed JSON + `markdownSummary`, severity ranking, zero secrets) |
+| **[`apply_corporate_theme_xml.py`](templates/python/apply_corporate_theme_xml.py)** | Python (stdlib) | Safe 12-slot `<a:clrScheme>` swapper inside `xl/theme/theme1.xml` (5 presets + JSON/CLI overrides, preserves macros/charts/slicers, ZIP+XML validated) |
+| **[`Code.gs`](templates/google_sheets_apps_script/Code.gs)** | Apps Script | Dual-platform Google Sheets counterpart (`LockService`, blind shift counting, period locking, Drive PDF export, idempotent digest, fail-closed `doPost`) |
 
 ### Cross-Repository PowerPoint Macro & Micro-Interaction Coverage (`Skill #27`)
 Our sister repository **[`HusamJad2003/powerpoint-agent-skills`](https://github.com/HusamJad2003/powerpoint-agent-skills)** also includes a dedicated **Skill #27 (`ppt-vba-macros-and-micro-interactions`)** covering both meanings of Arabic *"الميكرو"* (**Macros/VBA** `.pptm`, Trust Center, `customUI14.xml`, `WithEvents`, Excel↔PPT bridge, Arabic `ChrW$` + **Micro-interactions** `90%` press, hover zoom, live RTL progress bars, `DoEvents` timers, and `modQuizEngine`).
