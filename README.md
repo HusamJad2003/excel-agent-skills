@@ -295,6 +295,18 @@ chmod +x ./scripts/install-skills.sh
 
 ---
 
+## Connected Office Skills Ecosystem (3 Standalone Repos)
+
+| Standalone Repo | Skills | Role in Combined Office Stack |
+| :--- | :-: | :--- |
+| **`excel-agent-skills`** *(this repo)* | **`28`** | Company UI, Accounting/GL, Data Entry Ops, Color/Typography, Alerts, VBA, Power Query, DAX & Google Sheets (`Code.gs`) |
+| **[`access-agent-skills`](https://github.com/HusamJad2003/access-agent-skills)** | **`12`** | Microsoft Access (`.accdb`/`.accde`, 3NF, ACE SQL, FE/BE split, DAO/ADO VBA, RTL reports), SharePoint Lists (`5K LVT / 30M`), SQL Server upsize & Excel/PPT bridges |
+| **[`powerpoint-agent-skills`](https://github.com/HusamJad2003/powerpoint-agent-skills)** | **`27`** | Boardroom decks, Morph/3D, SCQA consulting, VBA micro-interactions & Excel-linked charts |
+
+See [`docs/guides/OFFICE_ECOSYSTEM_INDEX.md`](docs/guides/OFFICE_ECOSYSTEM_INDEX.md) for the end-to-end **Access / SharePoint → Excel → PowerPoint** pipeline.
+
+---
+
 ## Author & Contact
 
 **Husam Jad**
