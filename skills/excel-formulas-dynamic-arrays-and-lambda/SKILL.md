@@ -20,5 +20,5 @@ Modern Excel 365 formula engineering for lookups, dynamic arrays, `LET`/`LAMBDA`
 - **Verify:** `Ctrl + ~`, `Evaluate Formula`, `ROUND(...,2)`, isolate LTR strings in BiDi.
 
 ## Full Reference
-- [lookup-dynamic-arrays-and-groupby.md](./references/lookup-dynamic-arrays-and-groupby.md)
+- [lookup-dynamic-arrays-and-groupby.md](./references/lookup-dynamic-arrays-and-groupby.md) — `XLOOKUP`, `INDEX/MATCH`, `VLOOKUP+CHOOSE/MATCH`, `OFFSET` vs `INDEX:INDEX`, Search Engine, `GROUPBY` fallback, 3D Refs, What-If/Solver.
 - [lambda-text-regex-financial-and-dates.md](./references/lambda-text-regex-financial-and-dates.md)

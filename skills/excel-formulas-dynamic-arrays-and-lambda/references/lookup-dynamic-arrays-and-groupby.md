@@ -120,6 +120,101 @@ Use `D2#` inside `Data Validation > List` sources (`=$D$2#`) for self-expanding 
 
 ---
 
+## 4. `OFFSET` Dynamic Ranges vs Non-Volatile `INDEX:INDEX` & `TRIMRANGE`
+
+*Distilled from Fathy Kasim Ep 1–2 (`lORZn0ffjR8`, `Wx3cGXWj0HI`), Leila Gharani (`RPTQjbk2qy4`), and Computergaga (`euzheB5BfTQ`).*
+
+| Goal | Classic `OFFSET` (Volatile!) | **Pro Non-Volatile `INDEX:INDEX` / `TRIMRANGE`** |
+| :--- | :--- | :--- |
+| **Dynamic full column** | `=OFFSET($C$2,0,0,COUNTA($C$2:$C$5000),1)` | `=$C$2:INDEX($C$2:$C$5000,COUNTA($C$2:$C$5000))` *(or M365 `=$C$2.:.$C$5000`!)* |
+| **Rolling last `N` months** | `=SUM(OFFSET($C$2,COUNTA($C$2:$C$13)-$G$1,0,$G$1,1))` | `=SUM(INDEX($C$2:$C$13,COUNTA($C$2:$C$13)-$G$1+1):INDEX($C$2:$C$13,COUNTA($C$2:$C$13)))` |
+| **1-cell horizontal shift** | `=OFFSET(A1, MATCH(E1,A:A,0)-1, 3)` | `=INDEX(D:D, MATCH(E1,A:A,0))` *(never shifts on insert!)* |
+
+- **Why avoid `OFFSET` / `INDIRECT` in large models (`>50k` cells):** Both are **volatile** — Excel recalculates them and every downstream dependent cell on **every** keystroke anywhere in the workbook! Use **`Ctrl+T` Tables**, **`INDEX:INDEX`**, or **`TRIMRANGE` dot-operator (`A1:.A5000`)** whenever possible; keep `OFFSET` only for chart-named ranges in legacy Excel 2016/2019 templates.
+
+---
+
+## 5. Multi-Criteria Dynamic Search Engine (365 + Legacy)
+
+*Distilled from Fathy Kasim Ep 4, 6, 7 (`MaqGLRZucVc`, `lJqCm5Md-MA`, `jhZ-EBP8EG0`) — proven live in `templates/Excel_Advanced_Pro_Mastery_System.xlsx`.*
+
+### 5.1 Excel 365 / 2021+ Wildcard Search Engine (Zero Helper Columns)
+Criteria cells: `C7` (keyword, blank = all), `F7` (Region dropdown, blank = all), `H7` (Status dropdown, blank = all), `J7` (Min Amount).
+```excel
+=SORT(
+  FILTER(
+    tblTx,
+    ISNUMBER(SEARCH($C$7, tblTx[Customer]&" "&tblTx[Product]&" "&tblTx[Rep]))
+    * (($F$7="")+(tblTx[Region]=$F$7)>0)
+    * (($H$7="")+(tblTx[Status]=$H$7)>0)
+    * (tblTx[NetRevenue]>=$J$7),
+    "No matching records"
+  ),
+  16, -1
+)
+```
+- **Why `(($F$7="")+(col=$F$7))>0` instead of `IF(...)`:** Works natively inside `SUMPRODUCT` KPI cards too without CSE errors on older Excel versions!
+- **Top-N capping:** Wrap in `TAKE(..., 20)` on Current Channel builds (test availability first!).
+
+### 5.2 Legacy Excel 2016/2019 Fallback (No `FILTER`)
+1. Helper column `Z`: `=IF(AND(ISNUMBER(SEARCH($C$7,F7&" "&H7)),OR($F$7="",E7=$F$7)),MAX($Z$6:Z6)+1,"")`
+2. Output row `k` (`1,2,3...`): `=IFERROR(INDEX(A$7:A$156,MATCH(ROW(A1),$Z$7:$Z$156,0)),"")`
+
+---
+
+## 6. 4-Way Lookup Showdown (Left & 2-Way Lookups)
+
+*Distilled from Jawish Ep 26–28 (`kG7hRH3GHMI`, `J020WA5zRiY`, `TLjj3zCGopA`) & Fathy Kasim Ep 8, 17 (`SgoNPvSyvZk`, `wwRYplMme1c`).*
+
+| Pattern | Exact Formula | Left Lookup? | Insert-Col Safe? | Min Excel |
+| :--- | :--- | :---: | :---: | :--- |
+| **`XLOOKUP`** | `=XLOOKUP($I$7, tblProducts[Product], tblProducts[Category], "Missing")` | ✅ | ✅ | 2021 / 365 |
+| **`INDEX / MATCH`** | `=IFNA(INDEX(tblProducts[Category], MATCH($I$7, tblProducts[Product], 0)), "Missing")` | ✅ | ✅ | All |
+| **`VLOOKUP + CHOOSE`** | `=VLOOKUP($I$7, CHOOSE({1,2}, tblProducts[Product], tblProducts[Category]), 2, FALSE)` | ✅ | ✅ | All (use `Formula2` in COM) |
+| **`VLOOKUP + MATCH`** | `=VLOOKUP($I$7, tblProducts[[Product]:[UnitCost]], MATCH(J$6, tblProducts[[#Headers],[Product]:[UnitCost]], 0), FALSE)` | ❌ | ✅ | All |
+
+---
+
+## 7. `GROUPBY` / `PIVOTBY` Build-Compatibility Guard
+
+> **Empirically Verified (Excel 16.0 Build `20326`):** `=_xlfn.GROUPBY(...)` and `=_xlfn.PIVOTBY(...)` return **`#NAME?`** on builds that lack the Insiders/Current-Channel function roll-out. **ALWAYS** test in the target Excel build before shipping!
+- **365 Current/Insiders:**
+  ```excel
+  =GROUPBY(tblTx[Region], tblTx[NetRevenue], SUM, 3, 1)
+  =PIVOTBY(tblTx[Region], tblTx[Category], tblTx[NetRevenue], SUM)
+  ```
+- **Universal Build-Safe Fallback (All Excel 2021/365 Builds, Zero `#NAME?`):**
+  1. Spill unique keys in `B23`: `=SORT(UNIQUE(tblTx[Region]))`
+  2. Next columns: `=SUMIFS(tblTx[NetRevenue], tblTx[Region], B23)` and `=COUNTIFS(tblTx[Region], B23, tblTx[Status], "Closed Won")`!
+
+---
+
+## 8. 3D References & Sandwich-Sheet Consolidation
+
+*Distilled from Jawish Lesson 5 (`Eq0viHPz3YU`) — proven live on `Summary_3D` in `Excel_Advanced_Pro_Mastery_System.xlsx`.*
+```excel
+=SUM(Branch_A:Branch_C!C7)
+=AVERAGE(Start_Tab:End_Tab!D12)
+```
+- **Sandwich Pattern:** Place blank hidden/subtle tabs named `Start` and `End` flanking all branch/monthly sheets (`=SUM(Start:End!C7)`). Inserting a new branch tab **between** `Start` and `End` updates every total automatically!
+- **Functions Supporting 3D Refs:** `SUM`, `AVERAGE`, `COUNT`, `COUNTA`, `MAX`, `MIN`, `PRODUCT`, `STDEV.S`, `VAR.S`.
+- **NOT Supported in 3D Refs (`#VALUE!`):** `SUMIF`, `SUMIFS`, `COUNTIF`, `COUNTIFS`, `XLOOKUP`, `VLOOKUP`, `INDEX`. For conditional multi-sheet aggregation, use `VSTACK` + `SUMIFS`/Power Query Append!
+
+---
+
+## 9. Complete What-If Analysis Suite (`Data > What-If Analysis`)
+
+*Distilled from Jawish Ep 15–17 (`RTXWKpxRwJE`, `HPjSIa4bkUM`, `0eRAKlECs78`), Leila Gharani (`4VuO1lO6USo`, `dRm5MEoA3OI`) & Kenji Explains (`oBs4GoubFcY`).*
+
+| Tool | Best Use Case | Key Trap & Guard |
+| :--- | :--- | :--- |
+| **1-Var / 2-Var Data Table** | Sensitivity matrix (e.g., Price × Volume → EBIT) | **MUST** share same sheet as input cells; enable `Automatic except for data tables` on huge models (`F9` to refresh) |
+| **Goal Seek (`الاستهداف`)** | Solve 1 input cell for 1 exact target output (`Profit = $650K`) | Only 1 variable, linear/smooth curves only; fails silently if formula is non-differentiable or stepped (`IF`/`ROUND`) |
+| **Scenario Manager (`السيناريو`)** | Save named bundles (`Downside`, `Base`, `Upside`) + Summary Report | Name every changing cell first (`UnitPrice`, `Volume`) so Scenario Summary report reads cleanly instead of `$C$7`! |
+| **Solver Add-in** | Multi-variable optimization with constraints (`<=`, `>=`, `int`, `bin`) | Load via `File > Options > Add-ins > Solver`. Choose **Simplex LP** (linear = guaranteed global optimum!), **GRG Nonlinear** (smooth), **Evolutionary** (non-smooth/IF/LOOKUP) |
+
+---
+
 ## 4. Pivot-Free Dynamic Aggregations: `GROUPBY` & `PIVOTBY` (Excel 365)
 
 Formula-driven equivalents of PivotTables that recalculate **instantly** with zero `Refresh All` step.

@@ -128,3 +128,47 @@ End Sub
    ```
 3. Apply Code 39 font (`24–36 pt`), print at **100% scale**, high contrast **black `#000000` on white `#FFFFFF`** (never tinted backgrounds — laser scanners fail on low contrast!).
 4. For **QR Codes** on modern M365 Excel: use **`=IMAGE("https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" & ENCODEURL(A2))`** (only for non-sensitive public IDs/URLs — NEVER send passwords or PII to external QR APIs!).
+
+---
+
+## 5. `Combo Box` Form Control vs `Data Validation` vs ActiveX
+
+*Distilled from Fathy Kasim Ep 14 (`XP2AYYUD1ao`) & MyOnlineTrainingHub (`2YEXzHIy_l8`).*
+
+| Feature | `Data Validation` List | **Form Control `Combo Box`** | ActiveX `Combo Box` |
+| :--- | :--- | :--- | :--- |
+| **Visible arrow always shown?** | Only when cell selected | ✅ Always visible (app-like UX!) | ✅ Always visible |
+| **Font size / visual sizing** | Tiny (ignores zoom sometimes) | Fixed control height | Fully customizable |
+| **Returns what to linked cell?** | Selected **text** | **1-based row index** → wrap in `=INDEX(list, linkCell)`! | Text value |
+| **Mac / Excel Web / Stability** | ✅ Universal | ✅ Mac-safe, zero crashes | ❌ Windows-only, DPI bugs |
+| **Macro Reset / Change trigger** | `Worksheet_Change` | Assign macro directly to control | VBA events (`_Change`) |
+
+- **Rule of Thumb:** Use **`Data Validation` + `#` spill** inside data tables and modern M365 forms (built-in autocomplete!). Use **Form Control `Combo Box`** on executive dashboard filter bars where an always-visible selector boosts discoverability. Avoid **ActiveX** unless strictly Windows-only internal tools.
+
+---
+
+## 6. Classic `OFFSET` Cascading Dropdown + Dynamic `HYPERLINK` Navigation
+
+*Distilled from Fathy Kasim Ep 3 (`D3lMLGmFJmY`) & Ep 10 (`A-Rt69Jy0gY`).*
+- **`OFFSET`-based expanding validation** (sorted contiguous table):
+  ```excel
+  =OFFSET($B$2, MATCH($D$6,$A$2:$A$500,0)-1, 0, COUNTIF($A$2:$A$500,$D$6), 1)
+  ```
+  *Guard:* Source table **must be sorted by Parent column** so child values stay contiguous!
+- **Dynamic `HYPERLINK` workbook navigation** (zero VBA needed!):
+  ```excel
+  =HYPERLINK("#'"&C5&"'!A1", "Open " & C5 & " ↗")
+  =HYPERLINK("#'Transactions'!A" & (MATCH(B10,Transactions!A:A,0)), "Jump to Row")
+  =HYPERLINK("mailto:"&E5&"?subject="&ENCODEURL("Invoice "&A5), "Send Email")
+  ```
+  *Always wrap sheet names containing spaces or Arabic inside single quotes: `#'اسم الورقة'!A1`!*
+
+---
+
+## 7. Arabic HR Attendance & Payroll Pattern (`حضور وانصراف`) + `DATEDIF` Traps
+
+*Distilled from Fathy Kasim Ep 9 (`3jxdhx-zmCY`) & Ep 12 (`C1wHjwjO588`) — live on `HR_Attendance_AR`.*
+- **Gulf Fri–Sat weekend working days:** `=NETWORKDAYS.INTL(StartDate, EndDate, 7, tblHolidays[Date])` *(code **`7`** = Fri–Sat; **`1`** = Sat–Sun; **`11`** = Sun only)*.
+- **Overnight shift hours:** `=MOD(CheckOut - CheckIn, 1) * 24` *(handles `22:00 → 06:00` cleanly without `#NUM!` / negative time!)*.
+- **Standard Arabic Attendance Codes:** `ح` حاضر (Green), `غ` غياب (Red), `ت` تأخير (`0.5` deduction, Amber), `إ` إجازة (Blue), `ع` عطلة أسبوعية (Gray).
+- **`DATEDIF` Critical Bug Warning:** Microsoft does **not** recommend `"MD"` (can return **negative** days on leap/month-end boundaries like `Jan 31 → Mar 1`!). Use `"Y"` for exact years, `"YM"` for remaining months, and compute days via `=EndDate - EDATE(StartDate, DATEDIF(StartDate,EndDate,"M"))`.

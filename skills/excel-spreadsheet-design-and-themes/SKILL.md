@@ -20,5 +20,5 @@ description: Excel 3-tier color tokens, WCAG contrast, script-safe fonts, Data/C
 - **Verify:** Zero `###` in `Ctrl+P`, zero merged cells in `Data`, clean Mobile/iPad legibility, and colorblind-safe labels.
 
 ## Full Reference
-- [color-tokens-wcag-and-theme-xml.md](./references/color-tokens-wcag-and-theme-xml.md) — Tokens, 60-30-10, 12-slot theme, WCAG/Okabe-Ito, typography & custom formats.
+- [color-tokens-wcag-and-theme-xml.md](./references/color-tokens-wcag-and-theme-xml.md) — Tokens, 60-30-10, 12-slot theme, WCAG/Okabe-Ito, 4-section custom formats, formula CF & Paste Special.
 - [workbook-architecture-and-formatting-craft.md](./references/workbook-architecture-and-formatting-craft.md) — 4-layer model, Tiger 14 tips, `Ctrl+T` checklist, Split Screen & Mobile/iPad rules.

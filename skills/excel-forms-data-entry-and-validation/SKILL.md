@@ -20,4 +20,4 @@ Error-proof **Data Entry forms**: Form Controls, cascading dropdowns, validation
 
 ## Full Reference
 - [data-entry-forms-controls-and-protection.md](./references/data-entry-forms-controls-and-protection.md) — Built-in `Form...`, Form Controls, checkboxes, staging row, sheet lock & RTL form layout.
-- [validation-cascading-duplicates-and-barcodes.md](./references/validation-cascading-duplicates-and-barcodes.md) — Custom rules, 365 & `INDIRECT` cascading lists, duplicate blockers, timestamps & Code 39/QR.
+- [validation-cascading-duplicates-and-barcodes.md](./references/validation-cascading-duplicates-and-barcodes.md) — Custom rules, 365/`INDIRECT`/`OFFSET` cascading lists, `Combo Box`, `HYPERLINK`, Arabic HR/`DATEDIF`, duplicates & barcodes.

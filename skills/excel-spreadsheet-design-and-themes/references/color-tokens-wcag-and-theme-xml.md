@@ -104,3 +104,25 @@ Format syntax: `Positive ; Negative ; Zero ; Text`
 | Safe zero-padded Invoice ID | `"INV-"00000` | `INV-00428` |
 | Check mark / Cross threshold | `[>=1][Color10]"✓";[Red]"✗"` | `✓` / `✗` |
 | Hindi-Arabic display digits | `[$-2000000]#,##0.00` | `١,٢٤٥.٥٠` *(underlying stays `0-9`!)* |
+| Elapsed time `>24` hours | `[h]:mm:ss` | `39:00:00` *(without `[]`, wraps mod 24h!)* |
+| Hide zeros (clean heatmaps) | `#,##0;(#,##0);""` | *(blank instead of noisy `0`s)* |
+
+---
+
+## 7. Formula-Driven Conditional Formatting & Advanced Paste Special
+
+*Distilled from Jawish Ep 7–8 (`ZkBsW3ZBrK4`, `8f8TraQeEQQ`) & Fathy Kasim Ep 13 (`rv78Lc5-BTg`).*
+
+### 7.1 High-Value Conditional Formatting Rules (`Home > Conditional Formatting > New Rule > Use a formula`)
+- **Highlight entire row when Status = Delayed** (lock column `$K`, leave row `7` relative!): `=$K7="Delayed"`
+- **Cross-sheet duplicate SKU alert:** `=COUNTIF(Archive!$A:$A, $A2)>0`
+- **Dynamic row striping (survives filtering/sorting better than static fills):** `=MOD(SUBTOTAL(103,$A$2:$A2),2)=0`
+- **Variance threshold with absolute margin target (`$M$1`):** `=($E2-$D2)/$D2 >= $M$1`
+- **In-cell progress / Gantt bar:** `=AND(F$1>=$C2, F$1<=$D2)` (Date header `F$1` locked to row `1`, Start `$C2` / End `$D2` locked to cols!).
+
+### 7.2 Advanced Paste Special Operations (`Ctrl + Alt + V`)
+- **Convert text-numbers instantly (no helper column!):** Copy empty cell or `1` → select text-number range → `Paste Special > Operation: Add` (or `Multiply`) → `OK`.
+- **Scale table to `$K` / `$M` in one shot:** Type `1000` in temp cell → Copy → select table → `Paste Special > Divide` → delete `1000`!
+- **Update only changed values without wiping blanks:** `Skip blanks` checked.
+- **Exact layout clone without overwriting values:** `Paste Special > Formats` + `Column widths` (two fast passes!).
+- **Live linked dashboard snapshot (`Camera Tool` / Linked Picture):** Copy range → `Paste > Other Paste Options > Linked Picture` (auto-updates live while letting you place misaligned tables side-by-side cleanly!).
