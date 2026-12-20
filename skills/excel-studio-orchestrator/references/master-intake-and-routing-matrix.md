@@ -1,6 +1,6 @@
-# Master 10-Dimension Company Discovery Interview & 25-Skill Routing Matrix
+# Master 10-Dimension Company Discovery Interview & 28-Skill Routing Matrix
 
-Standalone **Excel Agent Skills `v1.2`** reference for **`excel-studio-orchestrator`**. Always execute the **STOP-and-Ask Company Discovery Hard Gate** in the user's own language BEFORE invoking specialist skills or creating any file. Skip ONLY when the user explicitly writes *"use defaults"* / *"just build it"* / *"استخدم الافتراضيات"*.
+Standalone **Excel Agent Skills `v1.3`** reference for **`excel-studio-orchestrator`**. Always execute the **STOP-and-Ask Company Discovery Hard Gate** in the user's own language BEFORE invoking specialist skills or creating any file. Skip ONLY when the user explicitly writes *"use defaults"* / *"just build it"* / *"استخدم الافتراضيات"*.
 
 ---
 
@@ -74,20 +74,23 @@ Before I design or build your Excel system, please answer these quick questions 
 
 ---
 
-## 4. Complete 25-Skill Routing Matrix (1 Orchestrator + 24 Specialists)
+## 4. Complete 28-Skill Routing Matrix (1 Orchestrator + 27 Specialists)
 
 | Domain | Skill Folder Name | Trigger Keywords / Scope | Primary Output |
 | :--- | :--- | :--- | :--- |
 | **Hub** | `excel-studio-orchestrator` | New builds, company discovery hard gate, multi-domain Swarm routing | Locked Company Brief + Skill Route |
 | **D1** | `excel-company-interface-app-shell` | Company UI, app shell, splash/login, dark/light sidebar, kiosk mode | Branded `.xlsx`/`.xlsm` shell |
+| **D1** | `excel-color-theory-and-palettes` | 60-30-10 palettes, 10 sector HEX sets, WCAG AA, Okabe-Ito, `theme1.xml`, print-safe inks | Cohesive theme + contrast guard |
+| **D1** | `excel-typography-fonts-and-cell-styling` | LTR/RTL/CJK fonts, type scale, `###`-free widths, borders, Cell Styles, 4-sec number formats | Crisp typographic grid |
 | **D1** | `excel-ribbon-buttons-and-shortcuts` | Shortcuts, QAT, Ribbon paths, `customUI14.xml`, Win/Mac KeyTips | Click paths, XML, cheat atlas |
-| **D1** | `excel-spreadsheet-design-and-themes` | 3-tier tokens, 60-30-10, WCAG, `Data`/`Calc`/`UI`/`Archive`, `Ctrl+T` | Branded `###`-free workbook |
+| **D1** | `excel-spreadsheet-design-and-themes` | 3-tier tokens, `Data`/`Calc`/`UI`/`Archive`, `Ctrl+T` hygiene, Paste Special | Structured `###`-free workbook |
 | **D1** | `excel-printing-pdf-and-page-setup` | Print Area, `Fit All Columns`, `Print Titles`, `A4`/`Letter`, PDF batch | Print setup + crisp PDF export |
-| **D1** | `excel-forms-data-entry-and-validation` | Input forms, cascading dropdowns, barcodes, duplicate blockers, locks | Protected input-only form |
+| **D1** | `excel-forms-data-entry-and-validation` | Input forms, cascading dropdowns, `Combo Box`, `HYPERLINK`, HR/Arabic, barcodes | Protected input-only form |
 | **D2** | `excel-macro-recorder-and-no-code-automation` | Record macro, `PERSONAL.XLSB`, Paste Values button, Unblock MOTW | No-code macro + `.xlsm` guard |
 | **D2** | `excel-vba-core-and-error-handling` | `Option Explicit`, `Variant` arrays, `Dictionary`, error log, events | Fast ASCII `.bas` modules |
 | **D2** | `excel-vba-userforms-and-crud-apps` | UserForm login, `MultiPage`, CRUD, live search, flat micro-interactions | Desktop CRUD UserForm app |
 | **D2** | `excel-office-scripts-and-power-automate` | `Automate` tab TypeScript, SharePoint/email flows, Web Excel | `.osts` + Power Automate flow |
+| **D2** | `excel-alerts-notifications-and-reminders` | No-VBA `🔔 (N)` Bell center, expiry/overdue queue, `Toast`, Outlook COM & webhooks | Unified Alert Center + digests |
 | **D3** | `excel-formulas-dynamic-arrays-and-lambda` | `XLOOKUP`, `FILTER`/`UNIQUE`, `LET`/`LAMBDA`, `GROUPBY`/`PIVOTBY` | Locale-safe dynamic formulas |
 | **D3** | `excel-data-cleaning-and-tables` | Dirty CSVs, `CHAR(160)`, Arabic norm, `Text to Columns`, `Ctrl+T` | Normalized Excel Table |
 | **D3** | `excel-power-query-etl-and-m-code` | `From Folder`, `Unpivot`, `Merge`/`Append`, M functions, `>1M` rows | One-click `Refresh All` ETL |
@@ -119,7 +122,7 @@ Before I design or build your Excel system, please answer these quick questions 
 
 ### Locked Pre-Build Confirmation Brief Template
 ```markdown
-### Confirmed Company Excel Technical Brief (v1.2)
+### Confirmed Company Excel Technical Brief (v1.3)
 - **Company / Sector / Scale:** [name · sector preset · branches · rows/mo]
 - **Country / Currency / Tax / Weekend:** [country · currency · VAT/e-inv · FY start · weekend]
 - **Accounting Basis & COA:** [IFRS/GAAP/SOCPA · Accrual/Cash · COA source · EOSB/Deprec]

@@ -43,13 +43,13 @@ Use this checklist before and after publishing `main` to `https://github.com/Hus
 git init -b main
 git add .
 git status
-git commit -m "feat: release excel-agent-skills v1.2 (25 ultra-lean skills, 10-dim company discovery gate, native /swarm & EN/AR guides)"
-gh repo create excel-agent-skills --public --source=. --remote=origin --push --description "25 Ultra-Lean Excel, Corporate Accounting/GL, Data Entry Ops, Company Interface, VBA/Macro, Financial Modeling, Power Query, ERP/Odoo/Zoho, MCP & Google Sheets AI Agent Skills (+ mandatory illustrated EN/AR PDF guides)"
+git commit -m "feat: release excel-agent-skills v1.3 (28 ultra-lean skills, Color/Typography/Alerts, 10-dim discovery gate, native /swarm & EN/AR guides)"
+gh repo create excel-agent-skills --public --source=. --remote=origin --push --description "28 Ultra-Lean Excel AI Agent Skills: Company UI, Color/Typography, Alerts, Accounting/GL, Data Entry Ops, VBA, Power Query, BI, Modeling, ERP & Google Sheets (+ EN/AR PDF guides)"
 ```
 
-### Optional: Tag Release (`v1.0.0`)
+### Optional: Tag Release (`v1.3.0`)
 ```powershell
-git tag -a v1.2.0 -m "v1.2.0: 25 standalone Excel skills (+Corporate Accounting/GL, +Data Entry Ops), 10-dim Company Discovery Hard Gate, Native /swarm 6-role team & EN/AR PDFs"
-git push origin v1.2.0
+git tag -a v1.3.0 -m "v1.3.0: 28 standalone Excel skills (+Color Theory, +Typography, +Alerts/Notifications, +Corporate Accounting/GL, +Data Entry Ops), 10-dim Discovery Gate, Native /swarm & EN/AR PDFs"
+git push origin v1.3.0
 ```
-Attach `templates/Excel_Company_Interface_Showcase.xlsx`, `docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`, and `docs/Excel_Skills_Guide_AR.pdf` to the GitHub Release for one-click download.
+Attach `templates/Excel_Advanced_Pro_Mastery_System.xlsx`, `templates/Excel_Company_Interface_Showcase.xlsx`, `docs/Excel_Agent_Skills_Complete_Guide_EN.pdf`, and `docs/Excel_Skills_Guide_AR.pdf` to the GitHub Release for one-click download.

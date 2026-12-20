@@ -2,9 +2,9 @@
 set -euo pipefail
 
 # excel-agent-skills Installer (Bash)
-# Default: installs all 25 ultra-lean skill folders.
+# Default: installs all 28 ultra-lean skill folders.
 # --lean:  installs ONLY excel-studio-orchestrator at the top level
-#          with all 24 specialists nested inside specialists/.
+#          with all 27 specialists nested inside specialists/.
 # Always installs and validates the mandatory English Guide PDF beside them.
 
 TARGET_DIR="${HOME}/.gemini/config/skills"
@@ -27,7 +27,7 @@ AND the mandatory English Guide PDF (${PDF_FILE_NAME}) into the target directory
 Options:
   --target <dir>   Destination skills directory (default: ~/.gemini/config/skills)
   --lean           Ultra-lean mode: expose only excel-studio-orchestrator
-                   and nest 24 specialists inside specialists/
+                   and nest 27 specialists inside specialists/
   --dry-run        Preview actions without modifying the filesystem
   --force          Overwrite existing skill directories
   -h, --help       Show this help message

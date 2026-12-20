@@ -1,4 +1,4 @@
-# Portable Swarm Protocol (`v1.2` — Native `/swarm` + Sequential Fallback)
+# Portable Swarm Protocol (`v1.3` — Native `/swarm` + Sequential Fallback)
 
 Run studio-grade multi-role Excel, Company UI, Corporate Accounting, Data Entry QA, VBA/Macro, BI, and ERP execution on **any AI tool** — preferring **Native Parallel `/swarm`** when available, with a disciplined **Mode B** sequential fallback for single-agent chat/CLI sessions.
 
@@ -15,7 +15,7 @@ When `/swarm` or parallel subagents exist, spawn **non-overlapping specialists**
 | **1** | `orchestrator` / `intake` | Runs **STOP-and-Ask 10-Dimension Company Discovery Hard Gate**, locks brief, currency/VAT/weekend, palette, RTL, runtime mode, and routes tasks (`excel-studio-orchestrator`) | Confirmed Company Brief + DAG assignments |
 | **2** | `accounting` | Designs COA (`1xxx–5xxx`), Double-Entry Journal (`Dr=Cr`), GL, Trial Balance, P&L/BS/CF, VAT/e-invoice, AR/AP aging, Bank Rec, Fixed Assets, EOSB (`excel-corporate-accounting-and-gl`, `excel-accounting-inventory-pos-and-hr-apps`, `excel-financial-modeling-and-valuation`) | Verified accounting/finance tabs & checks |
 | **3** | `data-entry` | Builds operator forms, cascading dropdowns, barcode scanner flows, append-only staging table, duplicate/anomaly queue, quarantine log, audit trail, ERP UTF-8 CSV bridge (`excel-forms-data-entry-and-validation`, `excel-data-entry-operations-and-qa`, `excel-erp-odoo-zoho-migration-and-bridge`) | Input-locked form, staging & QA pipeline |
-| **4** | `ui-shell-vba` | Builds 5-zone Company Interface App Shell (LTR/RTL dark/light sidebar, KPI strip, kiosk toggle), `customUI14.xml`, pure-ASCII `.bas` VBA (`ChrW`/`tbl_i18n`), UserForms, Office Scripts (`excel-company-interface-app-shell`, `excel-spreadsheet-design-and-themes`, `excel-vba-core-and-error-handling`, `excel-vba-userforms-and-crud-apps`, `excel-office-scripts-and-power-automate`, `excel-printing-pdf-and-page-setup`) | Branded shell, `.bas`/`.osts`, print/PDF setup |
+| **4** | `ui-shell-vba` | Builds 5-zone Company Interface App Shell (LTR/RTL dark/light sidebar, KPI strip, kiosk toggle), palettes/typography, unified Alerts & Notifications, `customUI14.xml`, pure-ASCII `.bas` VBA (`ChrW`/`tbl_i18n`), UserForms, Office Scripts (`excel-company-interface-app-shell`, `excel-color-theory-and-palettes`, `excel-typography-fonts-and-cell-styling`, `excel-spreadsheet-design-and-themes`, `excel-vba-core-and-error-handling`, `excel-vba-userforms-and-crud-apps`, `excel-office-scripts-and-power-automate`, `excel-alerts-notifications-and-reminders`, `excel-printing-pdf-and-page-setup`) | Branded shell, alerts, `.bas`/`.osts`, print/PDF setup |
 | **5** | `formulas-bi` | Cleans raw feeds, writes Power Query M / Star Schema DAX / `XLOOKUP`/`FILTER`/`LAMBDA`/`GROUPBY`, builds consulting charts, camouflaged Slicers, KPI Hero cards & micro-UX (`excel-data-cleaning-and-tables`, `excel-power-query-etl-and-m-code`, `excel-formulas-dynamic-arrays-and-lambda`, `excel-pivot-tables-data-model-and-dax`, `excel-charts-visuals-and-mckinsey-graphics`, `excel-interactive-dashboards-and-micro-ux`, `excel-statistics-and-megastat-addin`, `excel-google-sheets-and-apps-script`, `excel-ai-copilot-python-and-openpyxl`) | ETL, formulas, DAX, charts & dashboards |
 | **6** | `qa-verifier` | **Independent cold-eye auditor** (`excel-audit-and-mcp-workbook-control`): Excel COM recalc -> PDF -> PNG visual check, `0` formula errors, `Dr=Cr` balance, `###`/RTL/contrast check, VBA `Option Explicit`/ASCII/restore check, secret/link scan | Pass/Fail report (`[HIGH]/[MED]/[LOW]`) |
 
@@ -40,7 +40,7 @@ When the tool has **no native `/swarm` or subagents**, execute these 5 roles seq
 
 ### Compact 6-Line Handoff State Block (`< 150` est. tokens)
 ```text
-[SWARM-STATE v1.2 | Pass: X/5 -> Next: <Role> | Lang: <bcp47> <LTR|RTL|CJK> | Mode: <XLSX|XLSM|GS|PY>]
+[SWARM-STATE v1.3 | Pass: X/5 -> Next: <Role> | Lang: <bcp47> <LTR|RTL|CJK> | Mode: <XLSX|XLSM|GS|PY>]
 Goal: <company/sector, tabs, paper A4|Letter, sep ,|;, VAT, 1-line outcome>
 Tokens: BG #______ | Card #______ | Side #______ | Pri #______ | Font: <name>
 Locks: <4-layer tabs | VBA/No-VBA | RTL mirror y/n | numerals | print fit>
@@ -51,7 +51,7 @@ Open/Risk: <max 3 items by ID, e.g. inv-###, gl-diff, vba-mac-dict, or none>
 ---
 
 ## Lean Token Budget Rules (Both Modes)
-- **Progressive skill loading:** Read ONLY `1–3` active `SKILL.md` files + the exact `references/*.md` needed for the current role — never dump all **25 skills** into context at once.
+- **Progressive skill loading:** Read ONLY `1–3` active `SKILL.md` files + the exact `references/*.md` needed for the current role — never dump all **28 skills** into context at once.
 - **Refer by ID/coordinate** (`Home!E4:G7`, `tblInventory[Status]`, `modCompanyUI.bas:L42`) instead of pasting whole tables or files.
 - **Shell/Python over chat:** Run `openpyxl` generators, CSV checks, and COM PDF exports via scripts.
 - **One fix round by default:** Batch defects into one clean repair pass before final verification.

@@ -135,4 +135,4 @@ Skip the questionnaire **ONLY** when the user explicitly states **"use defaults"
 ## 4. Cross-Skill Routing Contract
 - **Focused single task?** Invoke the single matching `excel-*` specialist directly (it runs a compact 5–6 question intake + Craft Gate).
 - **Multi-domain or ambiguous request?** Enter through **[`excel-studio-orchestrator`](../../skills/excel-studio-orchestrator/SKILL.md)** first so one locked brief governs all downstream specialists cleanly.
-- See **[`SKILLS_ARCHITECTURE_MATRIX.md`](SKILLS_ARCHITECTURE_MATRIX.md)** for all **25 skills**, end-to-end workflows, and decision table.
+- See **[`SKILLS_ARCHITECTURE_MATRIX.md`](SKILLS_ARCHITECTURE_MATRIX.md)** for all **28 skills**, end-to-end workflows, and decision table.
